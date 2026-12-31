@@ -13,6 +13,8 @@
 | Culebras | 10 | 3 |
 | Trampas | 14 | 2 |
 
+*En los GIF de esta página hemos escrito en la memoria el número de pantalla, para empezar donde ya sale cada uno.*
+
 ## Las ratas
 
 Están en su jaula hasta que pisas su piso a menos de 48 puntos. Entonces salen, y van hacia ti si estás cerca.

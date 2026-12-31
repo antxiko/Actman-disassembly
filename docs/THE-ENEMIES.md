@@ -13,6 +13,8 @@
 | Snakes | 10 | 3 |
 | Traps | 14 | 2 |
 
+*In the GIFs on this page we wrote the screen number in memory, to start where each one already appears.*
+
 ## The rats
 
 They stay in their cage until you step on their floor less than 48 dots away. Then they come out, and go for you if you are near.
