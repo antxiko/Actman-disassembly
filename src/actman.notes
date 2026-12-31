@@ -1,0 +1,2522 @@
+# Notas de Actman. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 0x8010
+D 0xAA4B 0xAA51 registros_del_video Los registros 2 al 7
+D 0xAA51 0xAAA4 jugador_anda_1 Lo primero, cuantos trozos de ocho bytes; AAh, uno vacio
+D 0xAAA4 0xAAF7 jugador_anda_2 Tres sprites
+D 0xAAF7 0xAB4A jugador_de_pie Tres sprites
+D 0xAB4A 0xAB96 jugador_trepa_1 Tres sprites
+D 0xAB96 0xABE2 jugador_trepa_2 Tres sprites
+D 0xABE2 0xAC2E jugador_en_el_cable Tres sprites
+D 0xAC2E 0xAC7A jugador_da_una_patada Tres sprites
+D 0xAC7A 0xACC3 jugador_con_la_espada Cuatro sprites: el cuarto es la espada
+D 0xACC3 0xAD1A jugador_con_la_espada_abajo Cuatro sprites
+D 0xAD1A 0xAD58 jugador_cae_1 Tres sprites
+D 0xAD58 0xAD9D jugador_cae_2 Tres sprites
+D 0xAD9D 0xB12B sprites_de_los_enemigos 132 trozos de ocho bytes; AAh, uno vacio. Los que miran al otro lado se sacan girando estos
+D 0xB12B 0xB130 fin_de_los_sprites La linea D0h: el chip no pinta mas
+D 0xB130 0xB229 lista_de_sprites Treinta y uno: numero, linea, columna, dibujo, color y dos cuentas
+D 0xB229 0xB254 cajas_de_los_choques Por cada clase: cuantos, y las medidas de pie y de lado
+D 0xB254 0xB276 cuentas_del_principio Lo que tardan en salir los enemigos
+D 0xB276 0xB27C enemigos_del_principio Cuantos de cada clase en la primera pantalla
+D 0xB27C 0xB2AE enemigos_por_pantalla 25 parejas: que clases salen y de cuales hay uno mas
+D 0xB2AE 0xB2BC prisas Cada cuanto anda cada uno: en la primera vuelta y en la segunda
+D 0xB2BC 0xB2DC pasos_de_las_chispas Dieciseis parejas: lo que se mueven en cada direccion
+D 0xB2DC 0xB2E6 puntos_de_cada_enemigo Cinco parejas: en que cifra y cuanto se suma
+D 0xB2E6 0xB2EA agua Cuatro caracteres
+D 0xB2EA 0xB2EE sitios_del_menu Por donde se puede mover la bola en cada uno
+D 0xB2EE 0xB2F8 sitios_de_las_vidas Donde se pinta cada cabeza
+D 0xB2F8 0xB30B texto_player_ready Cuantos textos, donde, cuanto miden y las letras; 5Dh, un espacio
+D 0xB30B 0xB31A texto_game_over Lo mismo
+D 0xB31A 0xB32A texto_good_luck Al empezar la pantalla de premio
+D 0xB32A 0xB33A texto_x_900 "X 900 POINTS"
+D 0xB33A 0xB357 texto_perfect "PERFECT" y "50000 POINTS"
+D 0xB357 0xB363 texto_no_bonus "NO BONUS"
+D 0xB363 0xB39C textos_de_la_portada "ASCII COPORATION PRESENTS MASS TAEL LTD ACTMAN": falta una R
+D 0xB39C 0xB3D3 textos_del_menu Los jugadores y los niveles
+D 0xB3D3 0xB404 textos_de_los_derechos "(c) 1984 MASS TAEL LTD'S ALL RIGHTS RESERVED"
+D 0xB404 0xB45F teclas_de_la_demostracion Cada media cifra, una tecla; 8, el boton
+D 0xB45F 0xB492 como_son_los_caracteres Cuantas lineas iguales tiene cada caracter
+D 0xB492 0xB493 cuantos_caracteres Los del principio
+D 0xB493 0xB5A2 caracteres Los dibujos, sin las lineas repetidas
+D 0xB5A2 0xB5DB caracteres_del_primer_tercio Siete, solo para la parte de arriba
+D 0xB5DB 0xB604 caracteres_del_segundo_tercio Cinco, solo para el centro
+D 0xB604 0xB605 cuantos_mas Los del segundo grupo
+D 0xB605 0xB7C7 caracteres_segundos Los dibujos, sin las lineas repetidas
+D 0xB7C7 0xB8AC colores_de_los_caracteres Parejas: cuantas veces y que color; FFh, el final
+D 0xB8AC 0xB8D0 pantallas Nueve parejas: la mitad izquierda y la derecha
+D 0xB8D0 0xB93C mitad_izquierda_1 Postes, pisos, cables, armario, jaulas, piezas, trampas y camino de las culebras
+D 0xB93C 0xB9B8 mitad_derecha_1 Lo mismo
+D 0xB9B8 0xBA2F mitad_izquierda_2 Lo mismo
+D 0xBA2F 0xBAB6 mitad_derecha_2 Lo mismo
+D 0xBAB6 0xBB38 mitad_izquierda_3 Lo mismo
+D 0xBB38 0xBBC5 mitad_derecha_3 Lo mismo
+D 0xBBC5 0xBC55 tonos Seis octavas de doce notas
+D 0xBD6F 0xBD79 ruido_de_la_patada Diez bytes: que suena, cuentas, donde estan las notas, compas y volumen
+D 0xBD79 0xBD84 notas_de_la_patada Solo notas; 63h, el final
+D 0xBD84 0xBD8E ruido_de_la_espada Lo mismo
+D 0xBD8E 0xBD98 ruido_del_hacha Lo mismo
+D 0xBD98 0xBD9E notas_del_hacha Notas y pasos
+D 0xBD9E 0xBDA5 notas_de_la_espada Notas y pasos
+D 0xBDA5 0xBDAF ruido_de_trepar Lo mismo
+D 0xBDAF 0xBDB2 notas_de_trepar Dos notas
+D 0xBDB2 0xBDBC ruido_del_cable Al soltarse por un cable
+D 0xBDBC 0xBDC7 notas_del_cable Diez notas que bajan
+D 0xBDC7 0xBDD1 ruido_de_la_muerte Lo mismo
+D 0xBDD1 0xBDF3 notas_de_la_muerte Notas y pasos
+D 0xBDF3 0xBDFD ruido_de_una_pieza Lo mismo
+D 0xBDFD 0xBE06 notas_de_una_pieza Notas y pasos
+D 0xBE06 0xBE10 ruido_de_un_arma Al coger un arma del armario
+D 0xBE10 0xBE1A ruido_del_bote La bola bota
+D 0xBE1A 0xBE24 ruido_de_las_chispas Una trampa dispara
+D 0xBE24 0xBE2E ruido_del_delfin Sale del agua
+D 0xBE2E 0xBE38 ruido_de_la_jaula Sale una rata
+D 0xBE38 0xBE42 ruido_del_pajaro Sale un pajaro
+D 0xBE42 0xBE4C ruido_de_las_culebras Salen las culebras
+D 0xBE4C 0xBE52 notas_del_bote Solo notas
+D 0xBE52 0xBE56 notas_de_un_arma Solo notas
+D 0xBE56 0xBE5C notas_del_delfin Solo notas
+D 0xBE5C 0xBE6F notas_de_la_jaula Solo notas
+D 0xBE6F 0xBE81 notas_del_pajaro Solo notas
+D 0xBE81 0xBE96 notas_de_las_culebras Solo notas; las usan tambien las chispas
+D 0xBE96 0xBEA0 musica_del_menu_1 Primera voz
+D 0xBEA0 0xBEAA musica_del_menu_2 Segunda voz
+D 0xBEAA 0xBEB4 musica_de_pantalla_hecha_1 Primera voz
+D 0xBEB4 0xBEBE musica_de_pantalla_hecha_2 Segunda voz
+D 0xBEBE 0xBEC8 musica_del_premio_1 Primera voz
+D 0xBEC8 0xBED2 musica_del_premio_2 Segunda voz
+D 0xBED2 0xBEDC musica_de_fondo Segunda voz
+D 0xBEDC 0xBF1D notas_del_menu_1 Notas y pasos
+D 0xBF1D 0xBF3D notas_del_menu_2 Solo notas
+D 0xBF3D 0xBF4E notas_de_pantalla_hecha_1 Notas y pasos
+D 0xBF4E 0xBF5C notas_de_pantalla_hecha_2 Solo notas
+D 0xBF5C 0xBF75 notas_del_premio_1 Notas y pasos
+D 0xBF75 0xBF9A notas_del_premio_2 Solo notas
+D 0xBF9A 0xBFBB notas_de_fondo Notas y pasos
+D 0xBFFF 0xC000 un_byte_de_mas No lo lee nadie
+B 0x8010 ===== EL ARRANQUE =====
+L 0x8010 inicio borra la memoria y carga los dibujos
+C 0x8010 nada de interrupciones todavia
+C 0x8011 un JP
+C 0x8013 el gancho de la interrupcion
+C 0x8019 el gancho de la interrupcion: adonde salta
+C 0x8020 en los dibujos de los caracteres, tercio 1
+C 0x8023 los 16 KB de la VRAM
+C 0x8024 DE veces A, desde HL
+C 0x8027 las cifras y las letras, de la BIOS a la VRAM
+C 0x802D la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x8030 la lista: donde esta el primero
+C 0x8033 la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x803A siete cifras del record
+C 0x803C el record, en caracteres
+C 0x803F escribe A en B bytes desde HL
+C 0x8042 los registros del chip de video
+C 0x8045 los caracteres y sus colores, en los tres tercios
+C 0x8048 los sprites de los enemigos, y los girados
+C 0x804B la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x804E que sprite se dibuja primero
+C 0x8051 el caracter "0"
+C 0x8053 los tres marcadores
+C 0x8055 los puntos del primero, en caracteres
+C 0x8058 escribe A en B bytes desde HL
+C 0x805B escribe la portada y espera
+L 0x805E otra_vez_al_menu
+C 0x805E fila 0, columna 0
+C 0x8064 el caracter vacio
+C 0x8066 DE veces A, desde HL
+C 0x8069 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x806F bit 0, juega la demostracion
+C 0x8072 escribe A en B bytes desde HL
+C 0x8075 un trozo del dibujo sin poner
+C 0x8077 los dos dibujos, de veinte
+C 0x8079 el dibujo del primero: veinte trozos
+C 0x807C escribe A en B bytes desde HL
+C 0x807F tono si y ruido no, en las tres
+C 0x8082 para la musica y los ruidos
+C 0x8085 las dos voces
+C 0x8088 escribe el menu
+L 0x808B en_el_menu Hasta que se elige, o hasta que se acaba la musica
+C 0x808B apaga la marca de la interrupcion
+C 0x8092 mueve la bola y mira el boton
+C 0x8095 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x8098 ya ha elegido
+C 0x809C las tres voces, una detras de otra
+C 0x809F la primera voz: 0, callada; si no, que suena
+C 0x80A3 mientras suene la musica, espera
+C 0x80A5 bit 0, juega la demostracion
+C 0x80A8 despues, la demostracion
+C 0x80AA teclas de la demostracion
+C 0x80AD por donde va la demostracion
+C 0x80B1 la tecla de la demostracion, y cuanto dura
+C 0x80B4 mueve la bola y mira el boton
+L 0x80B7 empieza_la_partida
+C 0x80B7 para la musica y los ruidos
+C 0x80BA la llena de caracteres vacios
+C 0x80BD los puntos, los letreros y los dos dibujos
+C 0x80C0 bit 0, juega la demostracion
+C 0x80C3 ¿es la demostracion?
+C 0x80C7 los puntos, a cero
+C 0x80CB los puntos del primero, en caracteres
+C 0x80CE escribe A en B bytes desde HL
+L 0x80D1 otra_pantalla
+C 0x80D1 la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x80D5 los datos de los sprites: el jugador
+C 0x80D8 lista de sprites
+C 0x80DB 31 sprites
+C 0x80DD monta la lista de los sprites
+C 0x80E1 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x80E4 los marcadores, los enemigos y el decorado
+C 0x80E7 para la musica y los ruidos
+C 0x80EA esconde todos los sprites
+C 0x80ED lo que tardan las cosas al principio
+C 0x80EF lo que falta para que se mueva el agua
+C 0x80F2 lo que falta para que ande el jugador
+C 0x80F5 1, en marcha; 0, en pausa
+C 0x80F8 la tecla de pausa ya estaba pulsada
+C 0x80FD lo que falta para que salga el delfin
+C 0x8100 lo que falta para que salte solo
+C 0x8103 las cuentas, y su color normal
+C 0x8106 vuelve a empezar su cuenta
+C 0x8109 quita las armas
+C 0x810E lo que falta de la patada
+C 0x8111 lo que falta de la espada
+C 0x8114 lo que falta para que salgan
+C 0x8119 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x811C lo que falta para que avance por el cable
+C 0x811F lo que falta para que anden las ratas
+C 0x8122 lo que falta para que ande el delfin
+C 0x8125 lo que falta para que avancen
+C 0x8128 lo que falta para que anden las culebras
+C 0x812B lo que falta para que anden las chispas
+C 0x812E lo que falta para mirar los choques
+C 0x8131 lo que falta para que parpadee quien lo ha matado
+C 0x8134 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0x8137 se queda sin ella
+C 0x813A y a cero todo lo demas
+C 0x813B 1, baja por un cable
+C 0x813E 1, esta dando una patada
+C 0x8141 el boton de la patada
+C 0x8144 el boton
+C 0x8147 el boton del hacha
+C 0x814A el boton de la espada
+C 0x814D el boton en el menu
+C 0x8150 cuantas hachas van por el aire
+C 0x8153 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x8156 el armario de la izquierda: que arma tiene
+C 0x8159 el armario de la derecha: que arma tiene
+C 0x815C el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0x815F lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8162 se queda sin ella
+C 0x8167 lo que falta, cuenta larga
+C 0x816A donde pueden caer las piezas del premio
+C 0x816D donde pueden caer las piezas del premio
+C 0x816F lo que falta para que baje el tiempo del premio
+C 0x8172 lo que falta para que baje el tiempo del premio
+C 0x8173 cuentas del principio
+C 0x8176 33 cuentas mas
+C 0x8179 las cuentas de los demas enemigos
+C 0x817F pone al jugador a la izquierda, en el piso del medio
+C 0x8182 ocho veces cuatro caracteres
+C 0x8185 apaga la marca de la interrupcion
+B 0x8188 ===== LA PARTIDA =====
+L 0x8188 cada_interrupcion espera a la interrupcion y da una vuelta al juego
+C 0x8188 bit 0, ha habido interrupcion
+C 0x818B bit 0, ha habido interrupcion
+C 0x818F apaga la marca de la interrupcion
+C 0x8192 el estado del chip de video
+C 0x8195 si no caben cuatro en una linea, cambia por cual se empieza
+C 0x8198 ESC para; CTRL y STOP, al menu
+C 0x819B 1, en marcha; 0, en pausa
+C 0x819F en pausa solo suena
+C 0x81A2 NZ, si se aprieta algo
+C 0x81A5 cualquier tecla corta la demostracion
+C 0x81A8 los copia a la VRAM, siguiendo la lista
+C 0x81AB las olas, cada catorce interrupciones
+C 0x81AE si los puntos pasan del record, lo cambia
+C 0x81B1 si ha muerto o ha acabado la pantalla, espera a la musica
+C 0x81B4 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x81B7 otra vida, u otra pantalla
+C 0x81BC al menu
+C 0x81C1 muere, o se ha pasado
+C 0x81C5 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x81C8 en la de premio no hay enemigos
+C 0x81CC ¿va a empezar el premio?
+C 0x81D0 si algun enemigo toca al jugador
+C 0x81D3 cada cierto tiempo sale un arma, y al rato se va
+C 0x81D6 si el jugador esta en un armario
+C 0x81D9 cada clase que haya en esta pantalla
+C 0x81DC sus cinco dibujos
+C 0x81DF con el boton y la espada, un golpe
+C 0x81E2 con el boton y el hacha, lanza una; hasta dos a la vez
+L 0x81E5 mueve_al_jugador
+C 0x81E5 con el boton y sin armas, una patada
+C 0x81E8 cada seis interrupciones, un paso
+C 0x81EB un paso, segun el mando
+L 0x81EE toca_la_musica
+C 0x81EE las tres voces, una detras de otra
+C 0x81F1 espera a la interrupcion y da una vuelta al juego
+L 0x81F4 espera_marca apaga la marca de la interrupcion
+C 0x81F5 bit 0, ha habido interrupcion
+C 0x81F8 bit 0, ha habido interrupcion
+L 0x81FC interrupcion solo mira el chip de video y pone una marca
+C 0x81FF el estado del chip de video
+C 0x8202 bit 0, ha habido interrupcion
+C 0x8205 bit 0, ha habido interrupcion
+L 0x8208 jugador_en_su_sitio pone al jugador a la izquierda, en el piso del medio
+C 0x820A la columna del jugador, en puntos
+C 0x820F la linea del jugador, en puntos
+C 0x8215 pone A en la marca de B sprites
+C 0x821A IX, a los datos del sprite numero A
+C 0x821D sus tres sprites, en su sitio
+C 0x8220 cuatro puntos a la derecha
+C 0x8223 los copia a la VRAM, siguiendo la lista
+L 0x8227 mueve_a_los_enemigos cada clase que haya en esta pantalla
+C 0x8227 que enemigos hay: un bit por clase
+C 0x822A las ratas
+C 0x822C dentro de su jaula, y fuera
+C 0x822F que enemigos hay: un bit por clase
+C 0x8232 los pajaros
+C 0x8234 cruzan la pantalla y se tiran a por el jugador
+C 0x8237 que enemigos hay: un bit por clase
+C 0x823A el delfin
+C 0x823C nadan por el agua y saltan a por el jugador
+C 0x823F que enemigos hay: un bit por clase
+C 0x8242 las bolas
+C 0x8244 botan por los pisos
+C 0x8247 que enemigos hay: un bit por clase
+C 0x824A las culebras
+C 0x824C van por los postes y los cables hacia el jugador
+C 0x824F que enemigos hay: un bit por clase
+C 0x8252 las trampas
+C 0x8255 aparecen en un piso y disparan chispas
+C 0x8258 las tres chispas
+L 0x825C pausa_y_salida ESC para; CTRL y STOP, al menu
+C 0x825C la fila 7 del teclado
+C 0x825E la fila C
+C 0x8261 STOP
+C 0x8267 la fila C
+C 0x826A CTRL
+C 0x826F lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8272 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8274 esconde todos los sprites
+C 0x827A la fila C
+C 0x827D ESC
+C 0x8281 la tecla de pausa ya estaba pulsada
+C 0x8287 la tecla de pausa ya estaba pulsada
+C 0x828A 1, en marcha; 0, en pausa
+C 0x8295 1, en marcha; 0, en pausa
+C 0x8298 tira la vuelta: sigue quien llamo al que llama
+L 0x829C suelta_la_pausa
+C 0x829E la tecla de pausa ya estaba pulsada
+L 0x82A2 portada escribe la portada y espera
+C 0x82A4 cambia el registro 1 del chip de video
+C 0x82A7 la llena de caracteres vacios
+C 0x82AA textos de la portada
+C 0x82AD los textos de la lista HL
+C 0x82B0 textos de los derechos
+C 0x82B3 los textos de la lista HL
+C 0x82B6 cuanto
+C 0x82B9 HL veces 255
+L 0x82BD registro_1 cambia el registro 1 del chip de video
+C 0x82BD el registro 1 del chip de video
+C 0x82C3 lo que pide quien llama
+L 0x82CC vuelve_mas_arriba tira la vuelta: sigue quien llamo al que llama
+B 0x82D1 ===== EL MENU =====
+L 0x82D1 menu escribe el menu
+C 0x82D1 borra todo menos los marcadores y el agua
+C 0x82D4 fila 6, columna 10
+C 0x82DA el letrero, de doce por uno
+C 0x82DC D renglones de E caracteres seguidos, desde A
+C 0x82DF textos del menu
+C 0x82E2 los textos de la lista HL
+C 0x82E5 textos de los derechos
+C 0x82E8 los textos de la lista HL
+C 0x82EB sitios del menu
+C 0x82EE por donde se lee, apuntado un momento
+C 0x82F1 fila 15, columna 7
+C 0x82F4 donde se escribe, apuntado un momento
+C 0x82FE donde se copia, apuntado un momento
+L 0x8302 llena escribe A en B bytes desde HL
+L 0x8308 elige_en_el_menu mueve la bola y mira el boton
+C 0x8309 que direccion se aprieta; Z si alguna
+C 0x830E por donde se lee, apuntado un momento
+C 0x8312 lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x8315 arriba
+C 0x8319 abajo
+C 0x831D izquierda
+C 0x8321 ¿se puede ir a la derecha?
+L 0x832B sube_en_el_menu
+C 0x832B ¿se puede subir?
+C 0x832F dos sitios atras en la tabla
+C 0x8331 dos renglones mas arriba
+L 0x8336 baja_en_el_menu
+C 0x8336 ¿se puede bajar?
+C 0x833C dos renglones mas abajo
+L 0x8341 a_la_izquierda_del_menu
+C 0x8341 ¿se puede a la izquierda?
+C 0x8346 diecisiete columnas
+L 0x8349 cambia_de_sitio
+C 0x8349 por donde se lee, apuntado un momento
+C 0x834C donde se escribe, apuntado un momento
+C 0x834F quita la bola del menu
+C 0x8353 donde se escribe, apuntado un momento
+L 0x8356 boton_del_menu
+C 0x8358 el boton en el menu
+C 0x835B D a uno, si lo acaba de apretar
+C 0x835E lo acaba de apretar
+C 0x8363 por donde se lee, apuntado un momento
+C 0x8366 el renglon de abajo
+C 0x836A normal: desde la primera pantalla
+L 0x8370 arcade
+C 0x8370 arcade: desde la cuarta
+L 0x8374 cuantos_juegan
+C 0x837A 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x837D 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x8382 las vidas del primero
+C 0x8385 seis vidas
+L 0x838A parpadea_la_bola
+C 0x838A donde se copia, apuntado un momento
+C 0x838D donde se copia, apuntado un momento
+C 0x838F donde se copia, apuntado un momento
+C 0x8391 donde se escribe, apuntado un momento
+C 0x839B la bola
+L 0x839F borra_la_bola quita la bola del menu
+B 0x83A5 ===== PREPARAR LA PANTALLA =====
+L 0x83A5 prepara_la_pantalla los marcadores, los enemigos y el decorado
+C 0x83A5 para la musica y los ruidos
+C 0x83A8 borra todo menos los marcadores y el agua
+C 0x83AB esconde todos los sprites
+C 0x83AE 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x83B1 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x83B5 ¿juega el segundo?
+C 0x83B9 los puntos del segundo, en caracteres
+C 0x83BC las siete cifras del que juega
+C 0x83C1 el dibujo del segundo: veinte trozos
+C 0x83C4 el dibujo de arriba, lo que lleve hecho
+C 0x83CA sigue en la misma pantalla
+L 0x83D0 prepara_al_primero
+C 0x83D0 los puntos del primero, en caracteres
+C 0x83D3 las siete cifras del que juega
+C 0x83D8 el dibujo del primero: veinte trozos
+C 0x83DB el dibujo de arriba, lo que lleve hecho
+C 0x83E4 la pantalla siguiente
+L 0x83E5 que_pantalla
+C 0x83E9 despues de la 25
+C 0x83F2 segunda vuelta: todos corren mas
+C 0x83F6 y vuelve a la cuarta
+C 0x8404 que enemigos hay: un bit por clase
+C 0x8407 las siete prisas
+C 0x8409 cada cuanto andan las ratas
+C 0x840D prisas
+C 0x8414 la de la segunda vuelta
+C 0x841F texto player ready
+C 0x8422 los textos de la lista HL
+C 0x8425 el numero del jugador
+C 0x8427 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x842A 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x842B las vidas del primero
+C 0x8435 fila 10, columna 16
+C 0x843D sitios de las vidas
+C 0x8441 fila 12, columna 14
+C 0x844D una cabeza, de dos por dos
+C 0x844F D renglones de E caracteres seguidos, desde A
+C 0x8456 cuanto
+C 0x8459 HL veces 255
+C 0x845C borra todo menos los marcadores y el agua
+C 0x845F cuantos hay de cada clase en esta pantalla
+L 0x8466 cual_de_las_nueve Los decorados se repiten cada nueve
+C 0x846F las dos mitades de la pantalla
+L 0x8473 pinta_el_dibujo el dibujo de arriba, lo que lleve hecho
+C 0x8473 fila 0, columna 8
+C 0x8479 fila 0, columna 11
+C 0x847C dos renglones de diez
+C 0x847E B caracteres de DE a la pantalla
+C 0x8481 un renglon de la pantalla
+C 0x8487 B caracteres de DE a la pantalla
+L 0x848B cuenta_enemigos cuantos hay de cada clase en esta pantalla
+C 0x848B enemigos del principio
+C 0x8491 cuantas ratas hay
+C 0x8496 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x8499 ¿juega el segundo?
+C 0x84A3 enemigos por pantalla
+L 0x84A7 suma_una_pantalla
+C 0x84A8 cuantas ratas hay
+C 0x84AE de cuales hay uno mas
+C 0x84B1 seis clases
+C 0x84B7 uno mas
+C 0x84B8 la clase siguiente
+C 0x84C2 y las pantallas de antes, todas
+B 0x84C5 ===== EL MANDO =====
+L 0x84C5 ocupado NZ, si golpea o va por un cable
+C 0x84C5 1, esta usando la espada
+L 0x84CA pega_o_baja NZ, si da una patada o va por un cable
+C 0x84CA 1, esta dando una patada
+L 0x84CF en_el_cable NZ, si va por un cable
+C 0x84CF 1, baja por un cable
+L 0x84D4 anda_el_jugador un paso, segun el mando
+C 0x84D4 NZ, si golpea o va por un cable
+C 0x84DA lo que falta para que ande el jugador
+C 0x84DD lo que falta para que ande el jugador
+C 0x84E0 lo que falta para que ande el jugador
+C 0x84E1 en un poste, tambien a mitad de cuenta
+C 0x84EC que direccion se aprieta; Z si alguna
+C 0x84F0 lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x84F3 ¿abajo?
+C 0x84F8 ¿arriba?
+C 0x8500 lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x8503 ¿a la izquierda?
+C 0x8508 ¿a la derecha?
+C 0x850A cuatro puntos a la derecha
+C 0x850D la primera voz: 0, callada; si no, que suena
+C 0x8510 quieto: calla el ruido de trepar
+C 0x8519 que registro del volumen
+C 0x851C volumen a cero, la que toca
+L 0x8520 lee_el_mando que direccion se aprieta; Z si alguna
+C 0x8520 bit 0, juega la demostracion
+C 0x8523 ¿es la demostracion?
+C 0x8527 la tecla de la demostracion, y cuanto dura
+C 0x852A la tecla de la demostracion, y cuanto dura
+C 0x852B en la demostracion, la tecla y lo que dura
+L 0x8541 tecla_corta
+C 0x8544 la tecla siguiente de la demostracion
+L 0x8549 otra_tecla la tecla siguiente de la demostracion
+C 0x854A por donde va la demostracion
+C 0x854E por donde va la demostracion
+C 0x8552 la tecla de la demostracion, y cuanto dura
+L 0x8557 mando_de_verdad
+C 0x855A 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x855D el segundo, con su joystick
+C 0x8565 la palanca A; con el bit 7, su boton
+C 0x856D la palanca A; con el bit 7, su boton
+C 0x8573 los cursores
+C 0x8575 la fila C
+C 0x8578 arriba
+C 0x8580 abajo
+C 0x8588 izquierda
+C 0x8590 derecha
+L 0x8595 apunta_la_direccion
+C 0x8595 lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x8598 Z: hay direccion
+B 0x859B ===== LA PATADA, LA ESPADA Y EL HACHA =====
+L 0x859B patada con el boton y sin armas, una patada
+C 0x859B 1, esta dando una patada
+C 0x85A1 NZ, si va por un cable
+C 0x85A5 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0x85A8 con un arma, no
+C 0x85AB hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x85AE en un poste, tampoco
+C 0x85B1 ni pegado al borde
+C 0x85B4 NZ, demasiado cerca del borde para golpear
+C 0x85B9 el boton de la patada
+C 0x85BC D a uno, si lo acaba de apretar
+C 0x85C4 1, esta dando una patada
+C 0x85C7 el dibujo de la patada
+C 0x85CA ruido de la patada
+C 0x85CD el sonido HL, en la primera voz
+C 0x85D0 tira la vuelta: sigue quien llamo al que llama
+L 0x85D4 mientras_dura_la_patada
+C 0x85D4 lo que falta de la patada
+C 0x85D7 lo que falta de la patada
+C 0x85DA lo que falta de la patada
+C 0x85DB solo da en la mitad
+C 0x85E1 el alto y el ancho del golpe
+C 0x85E3 la linea del jugador, en puntos
+C 0x85E6 el golpe: linea
+C 0x85E9 la columna del jugador, en puntos
+C 0x85EC el golpe: columna
+C 0x85EF hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x85F2 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+L 0x85F7 da_a_los_faciles el golpe, contra ratas, delfines y pajaros
+C 0x85F7 que enemigos hay: un bit por clase
+L 0x85FE da_a_las_ratas el golpe, contra las ratas
+C 0x85FE cuantas ratas hay
+C 0x8608 el golpe contra los B enemigos desde el numero A
+C 0x860B que enemigos hay: un bit por clase
+C 0x8612 cuantos delfines
+C 0x861C el golpe contra los B enemigos desde el numero A
+C 0x861F que enemigos hay: un bit por clase
+C 0x8625 cuantos pajaros
+C 0x862F el golpe contra los B enemigos desde el numero A
+L 0x8633 acaba_la_patada
+C 0x8636 1, esta dando una patada
+C 0x8639 vuelve al dibujo de andar
+L 0x863D mira_el_boton D a uno, si lo acaba de apretar
+C 0x8640 bit 0, juega la demostracion
+C 0x8643 ¿es la demostracion?
+C 0x8648 la tecla de la demostracion, y cuanto dura
+C 0x864B la tecla de la demostracion, y cuanto dura
+C 0x865B la tecla siguiente de la demostracion
+L 0x8660 boton_de_verdad
+C 0x8664 el boton de los dos joysticks
+C 0x8666 la palanca A; con el bit 7, su boton
+C 0x866E la palanca A; con el bit 7, su boton
+L 0x8676 el_del_que_juega
+C 0x8676 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x8682 la palanca A; con el bit 7, su boton
+L 0x8690 no_aprieta
+C 0x8694 la fila C
+C 0x8697 la barra de espacio
+C 0x869E ya estaba apretada
+L 0x86A6 mueve_el_agua las olas, cada catorce interrupciones
+C 0x86A6 lo que falta para que se mueva el agua
+C 0x86A9 lo que falta para que se mueva el agua
+C 0x86AB lo que falta para que se mueva el agua
+C 0x86AD fila 23, columna 0
+C 0x86B0 los 32 caracteres de abajo
+C 0x86B5 ¿una ola?
+C 0x86BB ¿una ola?
+C 0x86C1 ¿una ola?
+B 0x86D0 ===== LOS DIBUJOS A LA VRAM =====
+L 0x86D0 pone_los_registros los registros del chip de video
+C 0x86D0 pantalla apagada
+C 0x86D2 cambia el registro 1 del chip de video
+C 0x86D8 SCREEN 2
+C 0x86DF seis, desde el 2
+C 0x86E2 registros del video
+L 0x86F0 carga_caracteres los caracteres y sus colores, en los tres tercios
+C 0x86F0 en los dibujos de los caracteres, tercio 1
+C 0x86F3 los caracteres de un tercio
+C 0x86F6 en los dibujos de los caracteres, tercio 2
+C 0x86F9 los caracteres de un tercio
+C 0x86FC en los dibujos de los caracteres, tercio 3
+C 0x86FF los caracteres de un tercio
+C 0x8702 caracteres del primer tercio
+C 0x8706 en los dibujos de los caracteres, tercio 1
+C 0x8709 los trozos de IX, a la VRAM en HL
+C 0x870C caracteres del segundo tercio
+C 0x8710 en los dibujos de los caracteres, tercio 2
+C 0x8713 los trozos de IX, a la VRAM en HL
+C 0x8716 los colores de los caracteres, tercio 1
+C 0x8719 los colores de los caracteres
+C 0x871C los colores de los caracteres, tercio 2
+C 0x871F los colores de los caracteres
+C 0x8722 los colores de los caracteres, tercio 3
+C 0x8725 los colores de los caracteres
+L 0x8729 un_tercio los caracteres de un tercio
+C 0x872A los del principio
+C 0x872E los segundos, desde el 60h
+C 0x8732 los del segundo grupo
+L 0x8736 repite_un_caracter escribe el caracter A, B veces, en HL
+C 0x8736 apunta la VRAM a HL
+C 0x8739 un byte a la VRAM
+L 0x873F carga_sprites los sprites de los enemigos, y los girados
+C 0x873F sprites de los enemigos
+C 0x8745 los trozos de HL, a DE
+C 0x874C el dibujo del sprite 40
+C 0x8751 B dibujos, mirando al otro lado
+L 0x8755 esconde_todo esconde todos los sprites
+L 0x875C esconde_sprites pone A en la marca de B sprites
+C 0x875C los datos de los sprites: el jugador
+C 0x875F pone A cada siete bytes, B veces
+C 0x8762 los copia a la VRAM, siguiendo la lista
+L 0x8766 borra_la_pantalla la llena de caracteres vacios
+C 0x876C fila 0, columna 0
+C 0x8774 DE veces A, desde HL
+B 0x8778 ===== QUE ESTA PASANDO =====
+L 0x8778 mira_como_va si ha muerto o ha acabado la pantalla, espera a la musica
+C 0x8778 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x877B lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x877C pantalla hecha
+C 0x8780 la primera voz: 0, callada; si no, que suena
+C 0x8788 premio acabado
+C 0x878C la primera voz: 0, callada; si no, que suena
+C 0x8793 ensena las piezas cogidas, a 900 puntos cada una
+L 0x8797 sigue_jugando
+C 0x8797 la segunda voz: 0, callada; si no, que suena
+C 0x879D musica de fondo
+C 0x87A0 el sonido HL, en la segunda voz
+C 0x87A6 cae hasta el agua, y se decide que pasa
+C 0x87AD NZ, si golpea o va por un cable
+C 0x87B0 la que pisa, y la pone en el dibujo de arriba
+C 0x87B3 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x87B6 ¿es la de premio?
+C 0x87BA ¿se acabo el tiempo?
+C 0x87BC baja uno cada 24 interrupciones
+C 0x87C0 si el dibujo esta completo, pantalla de premio
+L 0x87C4 pinta_los_marcadores los puntos, los letreros y los dos dibujos
+C 0x87C4 fila 0, columna 0
+C 0x87CC DE veces A, desde HL
+C 0x87CF fila 0, columna 22
+C 0x87D7 el dibujo del primero, sin empezar
+C 0x87DA el dibujo del segundo, sin empezar
+C 0x87DD el dibujo de la espada, arriba
+C 0x87E0 el dibujo del hacha, arriba
+C 0x87E3 en los dibujos de los caracteres, tercio 1
+C 0x87EB D renglones de E caracteres
+C 0x87EE en los dibujos de los caracteres, tercio 3
+L 0x87F4 pinta_el_record las siete cifras
+C 0x87F4 fila 0, columna 24
+C 0x87F7 el record, en caracteres
+C 0x87FC B caracteres de DE a la pantalla
+L 0x8800 pinta_los_puntos las siete cifras del que juega
+C 0x8800 fila 0, columna 1
+C 0x8805 B caracteres de DE a la pantalla
+L 0x8809 pinta_la_espada el dibujo de la espada, arriba
+C 0x8809 fila 1, columna 3
+C 0x8811 D renglones de E caracteres seguidos, desde A
+L 0x8815 pinta_el_hacha el dibujo del hacha, arriba
+C 0x8815 fila 1, columna 25
+C 0x881D D renglones de E caracteres seguidos, desde A
+C 0x8820 fila 2, columna 25
+C 0x8826 D renglones de E caracteres seguidos, desde A
+L 0x882A borra_el_dibujo_1 el dibujo del primero, sin empezar
+C 0x882A el dibujo del primero: veinte trozos
+L 0x882F borra_el_dibujo_2 el dibujo del segundo, sin empezar
+C 0x882F el dibujo del segundo: veinte trozos
+C 0x8836 escribe A en B bytes desde HL
+L 0x883A pinta_el_agua ocho veces cuatro caracteres
+C 0x883A fila 23, columna 0
+C 0x8840 agua
+C 0x8845 B caracteres de DE a la pantalla
+B 0x8850 ===== EL DECORADO =====
+L 0x8850 pinta_el_decorado las dos mitades de la pantalla
+C 0x8850 las jaulas: seis fichas de seis bytes
+C 0x8853 por donde se lee, apuntado un momento
+C 0x8857 las piezas de la izquierda: cogida, donde esta y cual es
+C 0x885A donde se copia, apuntado un momento
+C 0x885E las esquinas del camino de las culebras: linea, columna y por donde se puede ir
+C 0x8861 donde se copia el camino de las culebras
+C 0x8865 donde puede salir una trampa: tres sitios de la izquierda
+C 0x8868 donde se copian las trampas
+C 0x886C el armario de la izquierda: donde esta en la pantalla
+C 0x886F donde se copian los armarios de las armas
+C 0x8873 pantallas
+C 0x8878 cual de las nueve parejas
+L 0x8881 una_mitad
+C 0x8889 cada poste, con su remate
+C 0x888C cada piso, con sus puntas
+C 0x888F cada cable, en dos trozos de tres
+C 0x8892 el armario de las armas
+C 0x8895 por donde se lee, apuntado un momento
+C 0x8899 tres jaulas de seis bytes
+C 0x889E cuatro de los siete sitios
+C 0x88A1 tres trampas
+C 0x88A4 donde se copian las trampas
+C 0x88AC el camino de las culebras
+C 0x88AE donde se copia el camino de las culebras
+C 0x88B6 donde se copia el camino de las culebras
+C 0x88BA las jaulas de la mitad derecha
+C 0x88BD por donde se lee, apuntado un momento
+C 0x88C1 las demas piezas
+C 0x88C4 donde se copia, apuntado un momento
+C 0x88C8 los tres de la derecha
+C 0x88CB donde se copian las trampas
+C 0x88CF el armario de la derecha: donde esta en la pantalla
+C 0x88D2 donde se copian los armarios de las armas
+C 0x88D8 fila 12, columna 1
+C 0x88DE la puerta de la izquierda
+C 0x88E0 D renglones de E caracteres seguidos, desde A
+C 0x88E3 fila 12, columna 29
+C 0x88E9 la de la derecha
+C 0x88EB D renglones de E caracteres seguidos, desde A
+C 0x88EE la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x88F1 en la de premio no hay piezas
+C 0x88F4 que trozo del dibujo es cada una
+L 0x88F8 pinta_el_armario el armario de las armas
+C 0x88FF de tres por dos
+C 0x8904 D renglones de E caracteres seguidos, desde A
+C 0x8908 donde se copian los armarios de las armas
+C 0x890F donde esta y donde hay que ponerse
+C 0x8914 sin arma
+L 0x8917 lee_una_pieza_del_decorado DE a la posicion, y B, el largo
+C 0x891D donde se escribe, apuntado un momento
+L 0x8923 pinta_los_pisos cada piso, con sus puntas
+C 0x8926 que puntas lleva
+C 0x8928 DE a la posicion, y B, el largo
+C 0x892B punta izquierda
+C 0x8935 apunta la VRAM a HL
+C 0x893A un byte a la VRAM
+C 0x893D tantos como diga
+C 0x893F punta derecha
+C 0x8945 un byte a la VRAM
+C 0x8948 donde se escribe, apuntado un momento
+L 0x894F pinta_los_postes cada poste, con su remate
+C 0x8951 DE a la posicion, y B, el largo
+C 0x895B B veces, hacia abajo
+C 0x895E donde se escribe, apuntado un momento
+C 0x8961 el poste siguiente
+L 0x8965 columna_de_caracteres B veces, hacia abajo
+C 0x8965 un renglon de la pantalla
+L 0x896F pinta_los_cables cada cable, en dos trozos de tres
+C 0x8971 DE a la posicion, y B, el largo
+C 0x8975 el largo dice hacia que lado baja
+C 0x8983 D renglones de E caracteres seguidos, desde A
+C 0x898A el segundo trozo
+C 0x898E D renglones de E caracteres seguidos, desde A
+C 0x8991 donde se escribe, apuntado un momento
+L 0x8998 elige_al_azar C de B bits a uno, segun el registro R
+C 0x89A2 el bit siguiente
+C 0x89A7 ¿han salido justos?
+C 0x89AC no: otra vez
+L 0x89B1 reparte_las_piezas cuatro de los siete sitios
+C 0x89B1 donde se copia, apuntado un momento
+C 0x89B8 C de B bits a uno, segun el registro R
+C 0x89BC ¿sale este sitio?
+C 0x89C1 sin coger
+C 0x89C8 donde esta
+C 0x89CA y un hueco para apuntar cual es
+C 0x89D1 ese sitio no sale
+L 0x89D9 elige_las_piezas que trozo del dibujo es cada una
+C 0x89D9 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x89DC ¿juega el segundo?
+C 0x89E0 despues de perder una vida, las que tenia
+C 0x89E4 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x89E6 las piezas del primero, guardadas al perder una vida
+L 0x89EC las_del_segundo
+C 0x89EC ¿sigue el segundo en la suya?
+C 0x89F2 las piezas del segundo, guardadas
+L 0x89F6 vuelve_a_ponerlas
+C 0x89F8 ocho piezas
+C 0x89FB esa ya la cogio
+C 0x8A17 cuantas piezas lleva de las ocho
+C 0x8A1A cuantas piezas lleva de las ocho
+C 0x8A1B las piezas de la izquierda: cogida, donde esta y cual es
+C 0x8A1F 32 bytes
+L 0x8A25 piezas_nuevas Los trozos que falten del dibujo, casi al azar
+C 0x8A25 cuantas piezas lleva de las ocho
+C 0x8A28 cuantas piezas lleva de las ocho
+C 0x8A2A el azar sale de los dibujos de los caracteres
+C 0x8A33 las piezas de la izquierda: cogida, donde esta y cual es
+C 0x8A42 pinta la pieza y apunta cual es
+C 0x8A4A el trozo siguiente
+C 0x8A4F se ha pasado: otra vuelta
+L 0x8A56 grupo_siguiente
+C 0x8A5F fila 0, columna 11
+L 0x8A68 busca_los_que_faltan
+C 0x8A6B ¿un trozo sin poner?
+C 0x8A75 el trozo siguiente
+C 0x8A7C al segundo renglon
+C 0x8A85 las piezas de la izquierda: cogida, donde esta y cual es
+L 0x8A89 apunta_la_pieza pinta la pieza y apunta cual es
+C 0x8A91 que trozo es
+L 0x8A99 mira_el_dibujo si el dibujo esta completo, pantalla de premio
+C 0x8A9E fila 0, columna 11
+C 0x8AA9 un byte de la VRAM
+C 0x8AAC falta un trozo
+C 0x8AB2 un renglon de la pantalla
+C 0x8AB9 fila 2, columna 21
+C 0x8ABC 99 de tiempo
+C 0x8AC0 escribe el caracter A, B veces, en HL
+C 0x8AC3 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8AC6 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8AC8 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x8ACB la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x8ACD borra todo menos los marcadores y el agua
+C 0x8AD0 texto good luck
+C 0x8AD3 los textos de la lista HL
+C 0x8AD6 esconde todos los sprites
+C 0x8AD9 musica del premio 1
+C 0x8ADC el sonido HL, en la primera voz
+C 0x8ADF musica del premio 2
+C 0x8AE2 el sonido HL, en la segunda voz
+L 0x8AE6 mira_las_ocho
+C 0x8AE7 cuantas piezas lleva de las ocho
+C 0x8AEA las ocho piezas: pantalla hecha
+C 0x8AED lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8AF0 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x8AF2 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x8AF5 ¿juega el segundo?
+C 0x8AF9 los puntos del primero, en caracteres
+C 0x8AFC el dibujo del primero: veinte trozos
+C 0x8B01 los puntos del segundo, en caracteres
+C 0x8B04 el dibujo del segundo: veinte trozos
+C 0x8B07 los puntos y el dibujo de arriba, a la memoria
+L 0x8B0A musica_de_pantalla_hecha la pantalla esta hecha
+C 0x8B0A musica de pantalla hecha 1
+C 0x8B0D el sonido HL, en la primera voz
+C 0x8B10 musica de pantalla hecha 2
+C 0x8B13 el sonido HL, en la segunda voz
+B 0x8B17 ===== LA PANTALLA DE PREMIO =====
+L 0x8B17 empieza_el_premio
+C 0x8B17 la primera voz: 0, callada; si no, que suena
+C 0x8B1C la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x8B1F la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x8B21 borra todo menos los marcadores y el agua
+C 0x8B2A un decorado al azar
+C 0x8B33 las dos mitades de la pantalla
+C 0x8B36 pone al jugador a la izquierda, en el piso del medio
+C 0x8B39 ocho veces cuatro caracteres
+C 0x8B3C donde pueden caer las piezas del premio
+C 0x8B3F las jaulas: seis fichas de seis bytes
+C 0x8B43 en las seis jaulas
+C 0x8B53 HL en la lista de DE
+C 0x8B59 y en las seis trampas
+C 0x8B5B donde puede salir una trampa: tres sitios de la izquierda
+C 0x8B63 una columna, para buscar su casilla
+C 0x8B69 de una linea y una columna, a su sitio en la pantalla
+C 0x8B6F HL en la lista de DE
+C 0x8B75 la siguiente, en su sitio
+C 0x8B78 la siguiente, en su sitio
+L 0x8B7B pone_una_pieza_del_premio la siguiente, en su sitio
+C 0x8B7B la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x8B85 doce en total
+C 0x8B90 al sitio que toca
+C 0x8B9B una pieza al azar
+C 0x8BA2 una de las cinco, al azar
+C 0x8BAC D renglones de E caracteres seguidos, desde A
+L 0x8BB0 borra_el_centro borra todo menos los marcadores y el agua
+C 0x8BB0 fila 3, columna 0
+C 0x8BB8 DE veces A, desde HL
+L 0x8BBC apunta_un_sitio HL en la lista de DE
+C 0x8BBD primero la parte alta
+C 0x8BC2 al sitio siguiente
+L 0x8BC5 ensena_sprites los cuatro primeros sprites
+C 0x8BC7 pone A en la marca de B sprites
+L 0x8BCB texto_a_la_pantalla B caracteres de DE a la pantalla
+C 0x8BCB apunta la VRAM a HL
+C 0x8BD0 un byte a la VRAM
+L 0x8BD7 de_la_pantalla B caracteres de la pantalla a DE
+C 0x8BDA un byte de la VRAM
+L 0x8BE2 escribe_game_over GAME OVER y una espera
+C 0x8BE2 esconde todos los sprites
+C 0x8BE5 texto game over
+C 0x8BE8 los textos de la lista HL
+C 0x8BEB cuanto
+C 0x8BEE HL veces 255
+L 0x8BF2 corta_la_demostracion NZ, si se aprieta algo
+C 0x8BF2 bit 0, juega la demostracion
+C 0x8BF5 ¿es la demostracion?
+C 0x8BF8 nueve filas del teclado
+C 0x8BFF la fila C
+C 0x8C02 un cero: tecla apretada
+C 0x8C0E Z: nada
+L 0x8C11 han_apretado
+C 0x8C12 esconde todos los sprites
+C 0x8C15 para la musica y los ruidos
+B 0x8C1C ===== LOS SPRITES =====
+L 0x8C1C que_sprite_primero si no caben cuatro en una linea, cambia por cual se empieza
+C 0x8C1C el chip dice si ha dejado alguno fuera
+C 0x8C20 la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x8C23 que sprite se dibuja primero
+C 0x8C28 1, sprites en su orden
+C 0x8C2C y cual
+C 0x8C30 que sprite se dibuja primero
+L 0x8C34 busca_el_que_falto
+C 0x8C3A ¿se ve?
+C 0x8C41 a la ficha siguiente
+C 0x8C4C que sprite se dibuja primero
+C 0x8C51 1, sprites en su orden
+L 0x8C55 espera_larga Nadie lo llama
+C 0x8C55 en los dibujos de los caracteres, tercio 3
+L 0x8C58 espera HL veces 255
+C 0x8C5E 255 vueltas
+B 0x8C66 ===== DESHACER LOS DIBUJOS =====
+L 0x8C66 primeros_caracteres los del principio
+C 0x8C66 caracteres
+C 0x8C6A como son los caracteres
+L 0x8C73 segundos_caracteres los del segundo grupo
+C 0x8C73 caracteres segundos
+L 0x8C7E saca_un_caracter
+C 0x8C89 que caracter, y que linea
+C 0x8C9A en que linea estan las repetidas
+C 0x8CA4 el mismo byte, B veces
+C 0x8CA9 se repite en las ultimas
+C 0x8CB1 el mismo byte, B veces
+L 0x8CB6 una_linea_sola
+C 0x8CB8 el byte, B veces
+C 0x8CBC ocho lineas por caracter
+C 0x8CC0 el caracter siguiente
+L 0x8CC6 escribe_repetidas el mismo byte, B veces
+L 0x8CC8 escribe_una el byte, B veces
+C 0x8CCB un byte a la VRAM
+C 0x8CCE una linea mas
+L 0x8CD4 dibujo_en_de los trozos de IX, a la VRAM en DE
+L 0x8CD6 dibujo_en_hl los trozos de IX, a la VRAM en HL
+C 0x8CE4 un trozo vacio
+C 0x8CEB un byte a la VRAM
+C 0x8CF5 un byte a la VRAM
+L 0x8D00 carga_colores los colores de los caracteres
+C 0x8D00 colores de los caracteres
+C 0x8D07 cuantas veces
+C 0x8D0E que color
+C 0x8D11 un byte a la VRAM
+L 0x8D1D monta_la_lista monta la lista de los sprites
+C 0x8D1E el numero
+C 0x8D23 donde estan sus datos
+C 0x8D2E cinco bytes por ficha
+C 0x8D32 la ficha siguiente
+C 0x8D3C y siete por sprite
+C 0x8D3F sus valores del principio
+C 0x8D44 la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x8D47 el ultimo apunta al primero
+L 0x8D52 pinta_los_sprites los copia a la VRAM, siguiendo la lista
+C 0x8D56 los atributos de los sprites
+C 0x8D5E que sprite se dibuja primero
+C 0x8D61 donde se escribe, apuntado un momento
+C 0x8D64 donde se escribe, apuntado un momento
+C 0x8D6E ¿escondido?
+C 0x8D6F a uno: escondido
+C 0x8D77 un byte a la VRAM
+C 0x8D7B linea, columna, dibujo y color
+C 0x8D83 donde se escribe, apuntado un momento
+C 0x8D86 que sprite se dibuja primero
+C 0x8D8B ¿ha dado la vuelta a la lista?
+C 0x8D92 y al final, el que cierra
+C 0x8D95 fin de los sprites
+L 0x8D9F esconde_mas Nadie lo llama
+L 0x8DA9 busca_el_sprite IX, a los datos del sprite numero A
+C 0x8DAA la lista de sprites: por cada uno, numero, donde estan sus datos y cual es el siguiente
+C 0x8DAE ¿es este numero?
+C 0x8DB3 no: a la ficha siguiente
+C 0x8DBE donde estan sus datos
+L 0x8DC9 llena_la_vram DE veces A, desde HL
+C 0x8DCE un byte a la VRAM
+L 0x8DD9 lee_la_vram un byte de la VRAM
+C 0x8DDA el puerto del chip lo dice la BIOS
+L 0x8DE2 carga_en_espejo B dibujos, mirando al otro lado
+C 0x8DE4 un renglon de la pantalla
+C 0x8DE8 dos mitades
+C 0x8DEA primero la de la derecha
+C 0x8DEE apunta la VRAM a HL
+C 0x8DFF una mascara por cada lado
+C 0x8E05 un punto de un lado
+C 0x8E09 se pone en el otro
+C 0x8E12 un byte a la VRAM
+C 0x8E1C un byte a la VRAM
+C 0x8E29 un renglon de la pantalla
+L 0x8E31 escribe_en_la_vram un byte a la VRAM
+C 0x8E33 el puerto del chip lo dice la BIOS
+B 0x8E3C ===== LOS PUNTOS =====
+L 0x8E3C suma_puntos suma C a la cifra B, contando desde la derecha
+C 0x8E3F bit 0, juega la demostracion
+C 0x8E42 en la demostracion no
+C 0x8E46 fila 0, columna 8
+C 0x8E50 la cifra que habia
+C 0x8E54 E, lo que se lleva
+L 0x8E5F lo_que_se_lleva
+C 0x8E69 E, lo que se lleva
+L 0x8E78 suma_a_una_cifra E, lo que se lleva
+C 0x8E7B despues del 9
+C 0x8E7F se lleva una
+L 0x8E85 baja_el_tiempo resta uno a B cifras; C a cero, se acabo
+C 0x8E8A una menos
+L 0x8E9D resta_una
+C 0x8EA0 cuantas cifras eran cero
+C 0x8EB3 ¿pasadas las piezas?
+L 0x8EC0 escribe_textos los textos de la lista HL
+C 0x8EC3 donde
+C 0x8ED1 un espacio
+C 0x8ED7 un byte a la VRAM
+L 0x8EE1 mira_el_record si los puntos pasan del record, lo cambia
+C 0x8EE1 fila 0, columna 1
+C 0x8EE9 el record, en caracteres
+C 0x8EEF la cifra de los puntos
+C 0x8EF7 mayor: hay record
+C 0x8F05 B caracteres de la pantalla a DE
+C 0x8F09 las siete cifras
+L 0x8F0D vram_a apunta la VRAM a HL
+L 0x8F13 pone_en_varios pone A cada siete bytes, B veces
+L 0x8F1B dos_seguidos Nadie lo llama
+C 0x8F1B apunta la VRAM a HL
+C 0x8F1E un byte a la VRAM
+C 0x8F22 un byte a la VRAM
+L 0x8F26 palanca_o_boton la palanca A; con el bit 7, su boton
+L 0x8F37 fila_del_teclado la fila C
+L 0x8F3E pinta_un_dibujo D renglones de E caracteres seguidos, desde A
+C 0x8F41 apunta la VRAM a HL
+C 0x8F45 un byte a la VRAM
+C 0x8F48 el caracter siguiente
+C 0x8F4B un renglon de la pantalla
+C 0x8F4E el renglon siguiente
+B 0x8F58 ===== ANDAR =====
+L 0x8F58 va_a_la_izquierda
+C 0x8F5A la columna del jugador, en puntos
+C 0x8F5F una columna, para buscar su casilla
+C 0x8F62 en el suelo o en un poste
+L 0x8F66 va_a_la_derecha cuatro puntos a la derecha
+C 0x8F68 la columna del jugador, en puntos
+C 0x8F6D una columna, para buscar su casilla
+C 0x8F70 en el suelo o en un poste
+L 0x8F74 anda_o_trepa en el suelo o en un poste
+C 0x8F74 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x8F77 ¿en un poste?
+C 0x8F79 por el suelo; en los bordes, a la otra puerta
+C 0x8F7C cambia de lado, o se baja a un piso o a un cable
+L 0x8F80 anda por el suelo; en los bordes, a la otra puerta
+C 0x8F81 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x8F84 la linea del jugador, en puntos
+C 0x8F87 solo en el piso del medio
+C 0x8F8B los datos de los sprites: el jugador
+C 0x8F8F el jugador, el pecho: color, y el bit de correrlo
+C 0x8F92 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x8F95 ¿a la izquierda?
+C 0x8F99 una columna, para buscar su casilla
+C 0x8FA4 sale por la derecha
+L 0x8FAC entra_por_la_izquierda
+L 0x8FB4 hacia_la_izquierda
+C 0x8FB4 una columna, para buscar su casilla
+L 0x8FC8 pone_el_corrimiento Los sprites, 32 puntos a la izquierda
+C 0x8FC8 el jugador, el pecho: color, y el bit de correrlo
+C 0x8FCC el jugador, la cabeza: color, y el bit de correrlo
+C 0x8FD0 el jugador, las piernas: color, y el bit de correrlo
+L 0x8FD6 sale_por_la_izquierda
+L 0x8FDC quita_el_corrimiento
+C 0x8FDC el jugador, el pecho: color, y el bit de correrlo
+C 0x8FE0 el jugador, la cabeza: color, y el bit de correrlo
+C 0x8FE4 el jugador, las piernas: color, y el bit de correrlo
+L 0x8FEA mira_el_suelo
+C 0x8FEA una columna, para buscar su casilla
+C 0x8FED el borde de la pantalla
+C 0x8FF2 la casilla que tiene debajo
+C 0x8FF5 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x8FF8 ¿a la izquierda?
+C 0x9000 del 7 al 9: un piso
+C 0x9005 ¿pasado el piso?
+L 0x900A no_hay_suelo
+C 0x900A hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x900D ¿a la derecha?
+C 0x9011 una columna, para buscar su casilla
+C 0x9014 justo entre dos caracteres, no cae
+C 0x9018 una columna, para buscar su casilla
+C 0x901B la columna del jugador, en puntos
+C 0x901E la pose siguiente de andar
+L 0x9022 se_cae
+C 0x9022 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x9025 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x9027 el jugador muere
+L 0x902C en_el_poste cambia de lado, o se baja a un piso o a un cable
+C 0x902C la columna del jugador, en puntos
+C 0x902F una columna, para buscar su casilla
+C 0x9034 IX, a los datos del sprite numero A
+C 0x9038 si hay un cable al alcance, se suelta por el
+C 0x903C 1, baja por un cable
+C 0x9046 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9049 ¿mira a la izquierda?
+C 0x904D la linea del jugador, en puntos
+C 0x9052 de una linea y una columna, a su sitio en la pantalla
+C 0x905A ¿un piso?
+C 0x905F ¿pasado el piso?
+C 0x9064 el caracter del renglon siguiente
+C 0x9067 ¿un piso?
+C 0x906A ¿pasado el piso?
+C 0x906C no hay piso: se queda en el poste
+L 0x9071 al_otro_lado
+C 0x9071 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9074 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9075 la columna del jugador, en puntos
+C 0x907A la columna del jugador, en puntos
+C 0x907D la misma columna en sus tres sprites
+L 0x9080 pose_de_trepar_1 el dibujo de trepar, a la derecha
+C 0x9080 jugador trepa 2
+C 0x9083 el jugador, el pecho: que dibujo toca
+C 0x908A jugador trepa 1
+C 0x908D carga su dibujo
+L 0x9091 del_poste_a_la_derecha
+C 0x9091 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9094 ¿mira a la izquierda?
+C 0x9098 la linea del jugador, en puntos
+C 0x909D de una linea y una columna, a su sitio en la pantalla
+C 0x90A6 ¿un piso?
+C 0x90AB ¿pasado el piso?
+C 0x90B0 el caracter del renglon siguiente
+C 0x90B3 ¿un piso?
+C 0x90B6 ¿pasado el piso?
+L 0x90BB se_baja_al_piso
+C 0x90BB hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x90BE la linea del jugador, en puntos
+C 0x90C9 la linea del jugador, en puntos
+C 0x90CC sus tres sprites, en su sitio
+C 0x90CF la pose siguiente
+L 0x90D3 al_lado_izquierdo
+C 0x90D3 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x90D6 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x90D7 la columna del jugador, en puntos
+C 0x90DC la columna del jugador, en puntos
+C 0x90DF la misma columna en sus tres sprites
+L 0x90E2 pose_de_trepar_2 el dibujo de trepar, a la izquierda
+C 0x90E2 jugador trepa 2
+C 0x90E5 el jugador, el pecho: que dibujo toca
+C 0x90EC jugador trepa 1
+C 0x90EF carga su dibujo, mirando al otro lado
+L 0x90F3 caracter_de_abajo el caracter del renglon siguiente
+C 0x90F5 un renglon de la pantalla
+L 0x90FD casilla_de_los_pies la casilla que tiene debajo
+C 0x90FD la linea del jugador, en puntos
+L 0x9102 casilla de una linea y una columna, a su sitio en la pantalla
+C 0x9106 la linea, entre ocho
+C 0x9108 la columna, entre ocho
+C 0x910C fila 0, columna 0
+C 0x910F un renglon de la pantalla
+C 0x9112 un renglon mas
+C 0x9115 una columna, para buscar su casilla
+C 0x9123 una columna mas
+L 0x912A mira_si_hay_cable si hay un cable al alcance, se suelta por el
+C 0x912E el que baja a la izquierda
+C 0x9130 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9133 ¿mira a la izquierda?
+C 0x913A el que baja a la derecha
+C 0x913C hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x913F ¿mira a la izquierda?
+C 0x9146 la linea del jugador, en puntos
+C 0x914B de una linea y una columna, a su sitio en la pantalla
+C 0x915A mas abajo
+C 0x915C un renglon de la pantalla
+C 0x9165 la linea del jugador, en puntos
+C 0x916A el cable esta a media altura
+L 0x916B se_suelta
+C 0x916B hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x916E ¿mira a la izquierda?
+C 0x9172 la columna del jugador, en puntos
+C 0x9179 la columna del jugador, en puntos
+C 0x917E la columna del jugador, en puntos
+C 0x9181 la linea del jugador, en puntos
+C 0x918E la linea del jugador, en puntos
+C 0x9193 1, baja por un cable
+C 0x9196 ruido del cable
+C 0x9199 el sonido HL, en la primera voz
+L 0x919C esconde_la_espada los tres sprites del jugador, sin la espada
+L 0x919E muestra_al_jugador sus sprites, y la espada si C es par
+C 0x91A0 los cuatro primeros sprites
+C 0x91AB los datos de los sprites: el jugador
+C 0x91AE pone A cada siete bytes, B veces
+B 0x91B2 ===== POR EL CABLE =====
+L 0x91B2 baja_por_el_cable cada seis interrupciones, un paso
+C 0x91B2 1, baja por un cable
+C 0x91B5 ¿va por un cable?
+C 0x91BD la linea del jugador, en puntos
+C 0x91C0 dos lineas abajo
+C 0x91C2 la linea del jugador, en puntos
+C 0x91C5 los datos de los sprites: el jugador
+C 0x91C9 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x91CC ¿mira a la izquierda?
+C 0x91D0 la columna del jugador, en puntos
+C 0x91D3 y cinco columnas a un lado
+C 0x91D5 la columna del jugador, en puntos
+C 0x91D8 una columna, para buscar su casilla
+C 0x91DB la linea del jugador, en puntos
+C 0x91DE de una linea y una columna, a su sitio en la pantalla
+C 0x91E5 ha llegado al poste
+C 0x91E9 coloca los tres sprites
+C 0x91EC carga su dibujo
+L 0x91F0 agarra_el_poste
+C 0x91F2 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x91F5 la linea del jugador, en puntos
+C 0x91FA la linea del jugador, en puntos
+C 0x91FD la columna del jugador, en puntos
+C 0x9202 la columna del jugador, en puntos
+C 0x9205 sus tres sprites, en su sitio
+C 0x9208 los tres sprites del jugador, sin la espada
+C 0x920B el dibujo de trepar, a la derecha
+L 0x9210 baja_a_la_izquierda
+C 0x9210 la columna del jugador, en puntos
+C 0x9215 la columna del jugador, en puntos
+C 0x9218 una columna, para buscar su casilla
+C 0x921B la linea del jugador, en puntos
+C 0x921E de una linea y una columna, a su sitio en la pantalla
+C 0x9225 ¿un poste?
+C 0x9229 coloca los tres sprites
+C 0x922C carga su dibujo, mirando al otro lado
+C 0x9232 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9235 la linea del jugador, en puntos
+C 0x923A la linea del jugador, en puntos
+C 0x923D la columna del jugador, en puntos
+C 0x9242 la columna del jugador, en puntos
+C 0x9245 sus tres sprites, en su sitio
+C 0x9248 los tres sprites del jugador, sin la espada
+C 0x924B el dibujo de trepar, a la izquierda
+C 0x924F 1, baja por un cable
+L 0x9253 cuerpo_en_el_cable coloca los tres sprites
+C 0x9253 la linea del jugador, en puntos
+C 0x9256 el jugador, el pecho: linea
+C 0x9259 el jugador, la cabeza: linea
+C 0x925E el jugador, las piernas: linea
+C 0x9261 la misma columna en sus tres sprites
+C 0x9266 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9269 ¿mira a la izquierda?
+C 0x926F el jugador, las piernas: columna
+C 0x9272 jugador en el cable
+L 0x9276 pose_de_andar la pose siguiente de andar
+C 0x9278 IX, a los datos del sprite numero A
+L 0x927B pose_de_andar_2 la pose siguiente
+C 0x927B jugador anda 1
+C 0x927E el jugador, el pecho: que dibujo toca
+C 0x9286 jugador anda 2
+C 0x928D jugador de pie
+C 0x9294 el jugador, el pecho: que dibujo toca
+C 0x9297 la misma columna en sus tres sprites
+C 0x929A hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x929D ¿a la izquierda?
+L 0x92A1 dibujo_del_jugador carga su dibujo
+L 0x92A4 dibujo_a_la_vram los trozos de HL, a DE
+C 0x92A7 los trozos de IX, a la VRAM en DE
+L 0x92AB dibujo_en_espejo carga su dibujo, mirando al otro lado
+C 0x92AC cuatro trozos por sprite
+C 0x92B4 el dibujo del sprite 0
+C 0x92B7 B dibujos, mirando al otro lado
+L 0x92BB columna_del_jugador la misma columna en sus tres sprites
+C 0x92BB la columna del jugador, en puntos
+C 0x92BE el jugador, el pecho: columna
+C 0x92C1 el jugador, la cabeza: columna
+C 0x92C4 el jugador, las piernas: columna
+B 0x92C8 ===== TREPAR =====
+L 0x92C8 sube
+C 0x92C8 el jugador, el bit de correr 32 puntos a la izquierda
+C 0x92CB medio fuera de la pantalla, no
+C 0x92CE la columna del jugador, en puntos
+C 0x92D1 una columna, para buscar su casilla
+C 0x92D4 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x92D7 ¿en un poste?
+C 0x92DC la linea del jugador, en puntos
+C 0x92DF el caracter que hay a esa altura del poste
+C 0x92E2 el remate del poste
+C 0x92E5 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x92E8 ¿bajando por un poste?
+C 0x92F5 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x92F8 un paso por el poste, con su dibujo y su ruido
+L 0x9300 baja
+C 0x9300 el jugador, el bit de correr 32 puntos a la izquierda
+C 0x9303 ¿medio fuera de la pantalla?
+C 0x9306 la columna del jugador, en puntos
+C 0x9309 una columna, para buscar su casilla
+C 0x930C hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x930F ¿en un poste?
+C 0x9314 la linea del jugador, en puntos
+C 0x9319 el caracter que hay a esa altura del poste
+C 0x931C ¿un poste?
+C 0x9321 ¿pasado el piso?
+L 0x9326 al_pie_del_poste
+C 0x9326 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9329 ¿bajando por un poste?
+C 0x932D la columna del jugador, en puntos
+C 0x9332 una columna, para buscar su casilla
+C 0x9339 la columna del jugador, en puntos
+C 0x933E una columna, para buscar su casilla
+C 0x9343 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9347 por el suelo; en los bordes, a la otra puerta
+L 0x934B sigue_bajando
+C 0x934B hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x934E ¿bajando por un poste?
+C 0x9353 ¿en un poste, al otro lado?
+C 0x935D hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9360 un paso por el poste, con su dibujo y su ruido
+L 0x9364 busca_un_poste
+C 0x9365 por donde se lee, apuntado un momento
+C 0x936B la linea del jugador, en puntos
+C 0x936E de una linea y una columna, a su sitio en la pantalla
+C 0x9374 no sube por el remate
+C 0x937B ¿el remate de un poste?
+C 0x9380 la linea del jugador, en puntos
+C 0x9385 de una linea y una columna, a su sitio en la pantalla
+C 0x938B ¿un poste?
+C 0x9393 ¿un poste?
+C 0x9396 se agarra al poste que tiene delante
+L 0x939A caracter_del_poste el caracter que hay a esa altura del poste
+C 0x939A de una linea y una columna, a su sitio en la pantalla
+C 0x939D hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x93A0 ¿en un poste?
+C 0x93A4 ¿bajando por un poste?
+L 0x93AF trepa un paso por el poste, con su dibujo y su ruido
+C 0x93AF ruido de trepar
+C 0x93B2 el sonido HL, en la primera voz
+C 0x93B5 los datos de los sprites: el jugador
+C 0x93B9 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x93BC ¿bajando por un poste?
+C 0x93C1 ¿en un poste?
+C 0x93C5 el jugador, el pecho: que dibujo toca
+C 0x93CD la linea del jugador, en puntos
+C 0x93D2 la linea del jugador, en puntos
+C 0x93D7 el jugador, el pecho: que dibujo toca
+C 0x93DF la linea del jugador, en puntos
+C 0x93E4 la linea del jugador, en puntos
+L 0x93EA trepa_hacia_abajo
+C 0x93EA hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x93ED ¿bajando por un poste?
+C 0x93F1 el jugador, el pecho: que dibujo toca
+C 0x93F8 el jugador, el pecho: que dibujo toca
+C 0x93FB jugador trepa 1
+C 0x9400 la linea del jugador, en puntos
+C 0x9405 la linea del jugador, en puntos
+C 0x9408 el otro dibujo
+C 0x940D sus tres sprites, en su sitio
+C 0x9410 carga su dibujo
+C 0x9414 el jugador, el pecho: que dibujo toca
+C 0x941B el jugador, el pecho: que dibujo toca
+C 0x941E jugador trepa 1
+C 0x9421 sus tres sprites, en su sitio
+C 0x9426 la linea del jugador, en puntos
+C 0x942B la linea del jugador, en puntos
+C 0x942E el otro dibujo
+C 0x9431 carga su dibujo, mirando al otro lado
+L 0x9435 otra_pose_de_trepar el otro dibujo
+C 0x9435 jugador trepa 2
+C 0x9438 el jugador, el pecho: que dibujo toca
+L 0x943B coloca_al_jugador sus tres sprites, en su sitio
+C 0x943B la linea del jugador, en puntos
+C 0x943E el jugador, el pecho: linea
+C 0x9441 la cabeza, ocho puntos mas arriba
+C 0x9443 el jugador, la cabeza: linea
+C 0x9446 y las piernas, debajo
+C 0x9448 el jugador, las piernas: linea
+C 0x944B la misma columna en sus tres sprites
+L 0x944F se_agarra se agarra al poste que tiene delante
+C 0x944F los datos de los sprites: el jugador
+C 0x9453 la linea del jugador, en puntos
+C 0x9458 de una linea y una columna, a su sitio en la pantalla
+C 0x945B la columna del jugador, en puntos
+C 0x9465 ¿un poste?
+C 0x946D ¿un poste?
+C 0x9470 el jugador, el pecho: que dibujo toca
+C 0x9474 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9477 ¿a la derecha?
+C 0x947B la columna del jugador, en puntos
+C 0x947E en columnas enteras
+C 0x9480 la columna del jugador, en puntos
+C 0x9483 por donde se lee, apuntado un momento
+C 0x948B hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x948E la linea del jugador, en puntos
+C 0x9497 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x949A la linea del jugador, en puntos
+C 0x949F la linea del jugador, en puntos
+C 0x94A2 un paso por el poste, con su dibujo y su ruido
+C 0x94A6 la columna del jugador, en puntos
+C 0x94AD la columna del jugador, en puntos
+C 0x94B0 por donde se lee, apuntado un momento
+C 0x94BE el jugador, el pecho: que dibujo toca
+C 0x94C2 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x94C5 ¿a la derecha?
+C 0x94C9 la columna del jugador, en puntos
+C 0x94D1 la columna del jugador, en puntos
+L 0x94D6 pose_de_la_patada el dibujo de la patada
+C 0x94D6 los datos de los sprites: el jugador
+C 0x94DA los tres sprites del jugador, sin la espada
+C 0x94DD hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x94E0 ¿a la izquierda?
+C 0x94E4 la columna del jugador, en puntos
+C 0x94EB la columna del jugador, en puntos
+C 0x94F0 la columna del jugador, en puntos
+C 0x94F3 la misma columna en sus tres sprites
+C 0x94F6 jugador da una patada
+C 0x94F9 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x94FC ¿a la izquierda?
+C 0x9500 carga su dibujo
+C 0x9504 carga su dibujo, mirando al otro lado
+L 0x9508 fin_de_la_patada vuelve al dibujo de andar
+C 0x9508 los datos de los sprites: el jugador
+C 0x950C los tres sprites del jugador, sin la espada
+C 0x950F hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9512 ¿a la izquierda?
+C 0x9516 la columna del jugador, en puntos
+C 0x951D la columna del jugador, en puntos
+C 0x9522 la columna del jugador, en puntos
+C 0x9525 la pose siguiente
+B 0x9529 ===== COGER PIEZAS =====
+L 0x9529 coge_una_pieza la que pisa, y la pone en el dibujo de arriba
+C 0x9529 el jugador, el bit de correr 32 puntos a la izquierda
+C 0x952C ¿medio fuera de la pantalla?
+C 0x952F hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9532 ¿en un poste?
+C 0x9534 en un poste no se cogen
+C 0x9535 la columna del jugador, en puntos
+C 0x9538 una columna, para buscar su casilla
+C 0x953B la linea del jugador, en puntos
+C 0x9541 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9544 ¿a la derecha?
+C 0x9549 de una linea y una columna, a su sitio en la pantalla
+C 0x954F las piezas son del 1Ch al 2Fh
+C 0x9552 ¿pasadas las piezas?
+C 0x9556 la columna del jugador, en puntos
+C 0x955F de una linea y una columna, a su sitio en la pantalla
+C 0x9566 ¿una pieza?
+C 0x9569 ¿pasadas las piezas?
+L 0x956D pieza_cogida
+C 0x956D la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x9570 ¿es la de premio?
+C 0x9575 la quita
+C 0x957B 250 puntos, y su ruido
+C 0x957F las piezas de la izquierda: cogida, donde esta y cual es
+C 0x9583 busca cual era
+C 0x9585 el jugador, el pecho: 1, escondido
+C 0x958C el jugador, el pecho: dibujo
+C 0x9594 la pieza siguiente
+L 0x9599 al_dibujo
+C 0x9599 el jugador, el pecho: 1, escondido
+C 0x959D cuantas piezas lleva de las ocho
+C 0x95A0 cuantas piezas lleva de las ocho
+C 0x95A1 fila 0, columna 11
+C 0x95A9 diez por renglon
+C 0x95AB ¿es su sitio?
+C 0x95BD al segundo renglon
+C 0x95C6 ese trozo ya estaba
+C 0x95C8 ese trozo ya lo tenia
+L 0x95CE pieza_del_premio
+C 0x95D2 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x95D5 ¿a la derecha?
+C 0x95E3 D renglones de E caracteres
+C 0x95E7 cuantas piezas del premio lleva, y cuales
+C 0x95EA cuantas piezas del premio lleva, y cuales
+C 0x95EB cuantas piezas del premio lleva, y cuales
+C 0x95EF cuantas piezas del premio lleva, y cuales
+C 0x95F1 la siguiente, en su sitio
+C 0x95F6 las doce
+C 0x95FA la pantalla esta hecha
+C 0x95FD lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9600 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+L 0x9603 puntos_de_una_pieza 250 puntos, y su ruido
+C 0x9603 200
+C 0x9606 suma C a la cifra B, contando desde la derecha
+C 0x9609 y 50
+C 0x960C suma C a la cifra B, contando desde la derecha
+C 0x960F ruido de una pieza
+C 0x9612 el sonido HL, en la tercera voz
+L 0x9616 cerca_del_borde NZ, demasiado cerca del borde para golpear
+C 0x9616 el jugador, el bit de correr 32 puntos a la izquierda
+C 0x9619 ¿medio fuera de la pantalla?
+C 0x961D la columna del jugador, en puntos
+B 0x9637 ===== LA ESPADA =====
+L 0x9637 espada con el boton y la espada, un golpe
+C 0x9637 1, esta usando la espada
+C 0x963E NZ, si da una patada o va por un cable
+C 0x9642 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0x9645 ¿lleva la espada?
+C 0x9648 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x964B ¿en un poste?
+C 0x9651 NZ, demasiado cerca del borde para golpear
+C 0x9656 el boton de la espada
+C 0x9659 D a uno, si lo acaba de apretar
+C 0x965F lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x9662 hacia arriba, no
+C 0x9665 ruido de la espada
+C 0x9668 el sonido HL, en la primera voz
+C 0x966D 1, esta usando la espada
+C 0x9670 los datos de los sprites: el jugador
+C 0x9674 con el cuarto sprite, la espada
+C 0x9676 sus sprites, y la espada si C es par
+C 0x9679 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x967D la linea del jugador, en puntos
+C 0x9682 el jugador, el pecho: linea
+C 0x9687 la espada: linea
+C 0x968A la columna del jugador, en puntos
+C 0x9693 el jugador, el pecho: columna
+C 0x969C el jugador, el pecho: columna
+C 0x96A1 la espada: columna
+C 0x96A4 jugador con la espada abajo
+C 0x96A7 lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x96AA hacia abajo, mas corto
+C 0x96B4 jugador con la espada
+C 0x96BB carga su dibujo
+C 0x96BF carga su dibujo, mirando al otro lado
+L 0x96C3 mientras_dura_la_espada
+C 0x96C3 lo que falta de la espada
+C 0x96C6 lo que falta de la espada
+C 0x96C9 lo que falta de la espada
+C 0x96D2 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x96D7 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0x96DB lo que dice el mando: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x96DF la linea del jugador, en puntos
+C 0x96EC el golpe: linea
+C 0x96EF la columna del jugador, en puntos
+L 0x970C donde_da_la_espada
+C 0x970C el golpe: columna
+C 0x9715 de lado, a una rata solo si esta de pie; hacia abajo, siempre
+C 0x9716 el golpe, contra ratas, delfines y pajaros
+C 0x9719 el golpe contra las bolas
+C 0x971C que enemigos hay: un bit por clase
+C 0x9724 cuantas culebras
+C 0x972A tambien da a las culebras
+C 0x972C el golpe contra los B enemigos desde el numero A
+L 0x9730 guarda_la_espada
+C 0x9733 1, esta usando la espada
+C 0x9736 los datos de los sprites: el jugador
+C 0x973A los tres sprites del jugador, sin la espada
+C 0x973D la linea del jugador, en puntos
+C 0x9740 el jugador, el pecho: linea
+C 0x9743 la pose siguiente
+B 0x9747 ===== LAS TRAMPAS =====
+L 0x9747 mueve_las_trampas aparecen en un piso y disparan chispas
+C 0x9747 lo que falta para que cambien las trampas
+C 0x974A lo que falta para que cambien las trampas
+C 0x974C cuantas trampas
+C 0x9752 cada cuanto cambian las trampas
+C 0x9759 hay una trampa puesta
+C 0x9764 la trampa siguiente
+L 0x9769 busca_donde_ponerla En la mitad contraria a la del jugador
+C 0x976A donde puede salir una trampa: tres sitios de la izquierda
+C 0x976D la columna del jugador, en puntos
+C 0x9777 las tres de la derecha
+C 0x977B la linea del jugador, en puntos
+C 0x978A cada sitio tiene otra altura
+C 0x9794 ahora no cabe ninguna
+L 0x9797 pone_una_trampa
+C 0x9797 sitio ocupado
+C 0x979A su columna
+C 0x979C y su linea
+L 0x97AA cambia_de_dibujo
+C 0x97B2 dos dibujos que se turnan
+C 0x97BD una columna, para buscar su casilla
+C 0x97C3 de una linea y una columna, a su sitio en la pantalla
+C 0x97CA D renglones de E caracteres seguidos, desde A
+C 0x97D3 cada 24 cambios, un disparo
+C 0x97D5 las tres chispas
+C 0x97D9 tres chispas como mucho
+C 0x97DB el sprite: 1, escondido
+L 0x97EB dispara Elige una de dieciseis direcciones
+C 0x97EB el sprite: 1, escondido
+C 0x97F4 el sprite: columna
+C 0x97FC la columna del jugador, en puntos
+C 0x9805 el jugador esta a la derecha
+L 0x9810 y_en_vertical
+C 0x9813 el sprite: linea
+C 0x981B la linea del jugador, en puntos
+C 0x9829 esta mas arriba
+C 0x982E ¿mas lejos en columnas que en lineas?
+C 0x9833 cuantas veces cabe C en H
+L 0x985C mas_alto_que_ancho
+C 0x985C se divide al reves
+C 0x985E cuantas veces cabe C en H
+C 0x986F casi vertical
+C 0x9873 en diagonal
+C 0x9879 ¿hacia arriba?
+L 0x9883 sale_la_chispa
+C 0x9883 el sprite: que dibujo toca
+C 0x9886 ruido de las chispas
+C 0x9889 el sonido HL, en la tercera voz
+L 0x988F mueve_las_chispas las tres chispas
+C 0x988F lo que falta para que anden las chispas
+C 0x9892 lo que falta para que anden las chispas
+C 0x9894 cada cuanto andan las chispas
+C 0x9897 lo que falta para que anden las chispas
+C 0x9898 las tres chispas
+C 0x989F el sprite: 1, escondido
+C 0x98A5 el sprite: que dibujo toca
+C 0x98A8 el sprite: columna
+C 0x98BD el sprite: linea
+C 0x98D2 lo que se mueve en su direccion
+L 0x98DE se_apaga_la_chispa
+C 0x98DE el sprite: 1, escondido
+L 0x98E4 un_paso_de_la_chispa lo que se mueve en su direccion
+C 0x98E4 las de la izquierda
+C 0x98F2 cual de las ocho
+C 0x98F8 el sprite: linea
+C 0x98FB en linea
+C 0x98FC el sprite: linea
+C 0x9900 el sprite: columna
+C 0x9903 en columna
+C 0x9904 el sprite: columna
+L 0x9908 divide cuantas veces cabe C en H
+C 0x990F resta hasta que no llega
+C 0x9919 entre cero: muchas
+B 0x991C ===== MORIR =====
+L 0x991C va_muriendo cae hasta el agua, y se decide que pasa
+C 0x991D se enciende y se apaga
+C 0x9921 los datos de los sprites: el jugador
+C 0x9929 el jugador, el pecho: que dibujo toca
+C 0x9931 jugador cae 1
+C 0x9939 jugador cae 2
+C 0x993E la linea del jugador, en puntos
+C 0x9943 ya esta en el agua
+L 0x9948 ya_ha_caido
+C 0x9948 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x994B la primera voz: 0, callada; si no, que suena
+C 0x9951 espera a que acabe la musica
+C 0x9956 bit 0, juega la demostracion
+C 0x9959 la demostracion se acaba aqui
+C 0x995F esconde todos los sprites
+C 0x9963 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x9966 en la de premio no se pierde vida
+C 0x996C ensena las piezas cogidas, a 900 puntos cada una
+C 0x9972 la quita, y decide a quien le toca
+C 0x9975 al empezar otra vida
+L 0x9979 sigue_cayendo
+C 0x9979 el jugador, el pecho: que dibujo toca
+C 0x997C lo deprisa que cae
+C 0x997F cada vez mas deprisa
+C 0x9981 lo deprisa que cae
+C 0x9984 la linea del jugador, en puntos
+C 0x9988 la linea del jugador, en puntos
+C 0x998B sus tres sprites, en su sitio
+C 0x998E hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9991 ¿mira a la izquierda?
+C 0x9995 carga su dibujo, mirando al otro lado
+C 0x9999 carga su dibujo
+L 0x999D parpadea_quien_lo_mato se enciende y se apaga
+C 0x999D bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x99A0 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x99B7 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x99BA bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x99C0 una columna, para buscar su casilla
+C 0x99C5 de una linea y una columna, a su sitio en la pantalla
+C 0x99D1 D renglones de E caracteres
+C 0x99D7 D renglones de E caracteres seguidos, desde A
+L 0x99DB quita_las_trampas al empezar otra vida
+C 0x99DB donde puede salir una trampa: tres sitios de la izquierda
+C 0x99E1 donde puede salir una trampa: tres sitios de la izquierda
+C 0x99E5 donde puede salir una trampa: tres sitios de la izquierda
+C 0x99E9 una columna, para buscar su casilla
+C 0x99EF de una linea y una columna, a su sitio en la pantalla
+C 0x99F7 D renglones de E caracteres
+L 0x9A04 una_vida_menos la quita, y decide a quien le toca
+C 0x9A04 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9A07 ¿juega el segundo?
+C 0x9A0B las vidas del primero
+C 0x9A0E los puntos del primero, en caracteres
+C 0x9A11 el dibujo del primero: veinte trozos
+C 0x9A14 las piezas del primero, guardadas al perder una vida
+C 0x9A1A las vidas del segundo
+C 0x9A1D los puntos del segundo, en caracteres
+C 0x9A20 el dibujo del segundo: veinte trozos
+C 0x9A23 las piezas del segundo, guardadas
+C 0x9A27 las vidas del segundo
+C 0x9A28 le quedan vidas
+C 0x9A2A para la musica y los ruidos
+C 0x9A2D GAME OVER y una espera
+C 0x9A30 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9A33 ¿juegan dos?
+C 0x9A37 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9A3A lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9A3C lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9A3E lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+L 0x9A41 queda_el_otro
+C 0x9A41 ¿ya ha caido?
+C 0x9A45 ¿premio acabado?
+L 0x9A4E queda_el_primero
+L 0x9A57 guarda_como_iba
+C 0x9A57 los puntos y el dibujo de arriba, a la memoria
+C 0x9A5D las piezas de la izquierda: cogida, donde esta y cual es
+C 0x9A60 las ocho piezas
+C 0x9A65 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9A68 ¿juegan dos?
+C 0x9A6C ¿juega el segundo?
+C 0x9A70 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9A72 ¿acabo el segundo?
+L 0x9A7E guarda_el_dibujo los puntos y el dibujo de arriba, a la memoria
+C 0x9A7F fila 0, columna 1
+C 0x9A84 B caracteres de la pantalla a DE
+C 0x9A88 fila 0, columna 11
+C 0x9A8D B caracteres de la pantalla a DE
+C 0x9A90 un renglon de la pantalla
+C 0x9A96 B caracteres de la pantalla a DE
+B 0x9A9A ===== LOS CHOQUES =====
+L 0x9A9A mira_los_choques si algun enemigo toca al jugador
+C 0x9A9A lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9A9D ¿esta muriendo?
+C 0x9AA0 la linea del jugador, en puntos
+C 0x9AA3 dentro de una puerta, nada le toca
+C 0x9AA7 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9AAD NZ, demasiado cerca del borde para golpear
+C 0x9AB1 lo que falta para mirar los choques
+C 0x9AB4 lo que falta para mirar los choques
+C 0x9AB6 lo que falta para mirar los choques
+C 0x9ABB NZ, si va por un cable
+C 0x9AC0 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9AC3 ¿en un poste?
+L 0x9ACA mira_cada_clase
+C 0x9ACA los datos de los enemigos
+C 0x9ACE cajas de los choques
+C 0x9AD2 de pie, unas medidas; trepando, otras
+C 0x9AD4 cuantos hay de esta clase
+C 0x9AD6 1, el jugador no esta de pie
+C 0x9AEB en columnas
+L 0x9AF0 mira_uno
+C 0x9AF1 el sprite: 1, escondido
+C 0x9AF4 escondido
+C 0x9AF8 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9AFB ya va herido
+C 0x9AFF el sprite: color, y el bit de correrlo
+C 0x9B05 la linea del jugador, en puntos
+C 0x9B09 el sprite: linea
+C 0x9B0E ¿a la misma altura?
+C 0x9B15 la linea del jugador, en puntos
+C 0x9B19 el sprite: linea
+C 0x9B28 el enemigo siguiente
+C 0x9B2F y la clase siguiente
+L 0x9B33 y_en_columnas
+C 0x9B33 la columna del jugador, en puntos
+C 0x9B37 el sprite: columna
+C 0x9B3B ¿coinciden las columnas?
+C 0x9B45 el sprite: columna
+L 0x9B5C lo_ha_tocado
+C 0x9B5F bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x9B62 bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x9B67 quien lo ha matado
+L 0x9B6B empieza_a_morir el jugador muere
+C 0x9B6B lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9B6E lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9B76 ruido de la muerte
+C 0x9B79 el sonido HL, en la primera voz
+C 0x9B7E esconde el cuarto sprite, el de la espada
+L 0x9B82 mira_las_trampas
+C 0x9B82 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9B85 ¿en un poste?
+C 0x9B8A donde puede salir una trampa: tres sitios de la izquierda
+C 0x9B95 la linea del jugador, en puntos
+C 0x9B9F la columna del jugador, en puntos
+C 0x9BAF la trampa siguiente
+L 0x9BB9 pisa_una_trampa
+C 0x9BBA bit 0, lo ha matado un enemigo; 1, una trampa
+C 0x9BBD bit 0, lo ha matado un enemigo; 1, una trampa
+B 0x9BC1 ===== EL FINAL DEL PREMIO =====
+L 0x9BC1 tiempo_del_premio baja uno cada 24 interrupciones
+C 0x9BC1 lo que falta para que baje el tiempo del premio
+C 0x9BC4 lo que falta para que baje el tiempo del premio
+C 0x9BC6 lo que falta para que baje el tiempo del premio
+C 0x9BC8 fila 2, columna 23
+C 0x9BCB dos cifras
+C 0x9BCE resta uno a B cifras; C a cero, se acabo
+L 0x9BD4 cuenta_el_premio ensena las piezas cogidas, a 900 puntos cada una
+C 0x9BD4 las dos voces
+C 0x9BD7 lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9BDA lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9BDC fila 2, columna 21
+C 0x9BE3 escribe el caracter A, B veces, en HL
+C 0x9BE6 borra todo menos los marcadores y el agua
+C 0x9BEB los cuatro primeros sprites
+C 0x9BEE la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x9BF1 la pantalla de premio: 0 a 3, piezas puestas; 5 a 7, por donde va
+C 0x9BF3 cuantas piezas del premio lleva, y cuales
+C 0x9C00 fila 6, columna 4
+C 0x9C04 que pieza era
+C 0x9C0B D renglones de E caracteres seguidos, desde A
+C 0x9C0E 900 puntos
+C 0x9C11 suma C a la cifra B, contando desde la derecha
+C 0x9C16 una mas
+C 0x9C18 seis por renglon
+C 0x9C25 texto x 900
+C 0x9C28 los textos de la lista HL
+C 0x9C2B cuantas piezas del premio lleva, y cuales
+C 0x9C2E todas
+L 0x9C32 ninguna
+C 0x9C32 texto no bonus
+L 0x9C37 todas
+C 0x9C37 50000 puntos
+C 0x9C3A suma C a la cifra B, contando desde la derecha
+C 0x9C3D texto perfect
+L 0x9C40 fin_del_premio
+C 0x9C40 los textos de la lista HL
+C 0x9C44 cuantas piezas del premio lleva, y cuales
+C 0x9C47 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9C4A ¿juega el segundo?
+C 0x9C4E 0, normal; 1, arcade; 2, son dos; 3, juega el segundo; 4 y 5, sigue la misma pantalla; 6 y 7, acabo uno
+C 0x9C50 el dibujo del primero: veinte trozos
+C 0x9C53 el dibujo del primero, sin empezar
+C 0x9C56 las vidas del primero
+C 0x9C59 los puntos del primero, en caracteres
+C 0x9C5E las vidas del primero
+C 0x9C60 el dibujo del segundo: veinte trozos
+C 0x9C63 el dibujo del segundo, sin empezar
+C 0x9C66 las vidas del segundo
+C 0x9C69 los puntos del segundo, en caracteres
+C 0x9C6C las vidas del segundo
+C 0x9C6E una vida mas, hasta diez
+C 0x9C72 las vidas del segundo
+C 0x9C73 fila 0, columna 1
+C 0x9C78 B caracteres de la pantalla a DE
+L 0x9C7C musica_del_menu las dos voces
+C 0x9C7C musica del menu 1
+C 0x9C7F el sonido HL, en la primera voz
+C 0x9C82 musica del menu 2
+C 0x9C85 el sonido HL, en la segunda voz
+B 0x9C89 ===== LAS RATAS =====
+L 0x9C89 mueve_las_ratas dentro de su jaula, y fuera
+C 0x9C89 los datos de los enemigos
+C 0x9C8D cuantas ratas hay
+C 0x9C93 lo que falta para que anden las ratas
+C 0x9C96 lo que falta para que anden las ratas
+L 0x9C99 mueve_los_heridos los que han recibido un golpe, volando
+C 0x9C99 ocho puntos cada vez, hasta salir de la pantalla
+C 0x9C9D cada cuanto andan las ratas
+C 0x9CA1 las jaulas: seis fichas de seis bytes
+L 0x9CA5 una_rata
+C 0x9CA6 si el jugador se acerca, la rata sale
+C 0x9CA9 anda por su piso; si vuelve a la jaula sin que la vean, entra
+C 0x9CAC la jaula: 1, la rata ha salido
+C 0x9CB3 la jaula: donde esta
+C 0x9CB6 la jaula: donde esta
+C 0x9CBA hacia donde mira
+C 0x9CC7 la jaula: hacia donde mira la rata
+C 0x9CCF la rata mira al otro lado
+C 0x9CD4 D renglones de E caracteres seguidos, desde A
+C 0x9CE5 D renglones de E caracteres seguidos, desde A
+C 0x9CE8 la jaula: hacia donde mira la rata
+C 0x9CFA un byte a la VRAM
+L 0x9CFF asoma_por_el_otro_lado
+C 0x9D09 D renglones de E caracteres seguidos, desde A
+C 0x9D0C la jaula: hacia donde mira la rata
+L 0x9D18 techo_de_la_jaula
+C 0x9D22 D renglones de E caracteres seguidos, desde A
+C 0x9D25 la jaula: hacia donde mira la rata
+C 0x9D36 la jaula: hacia donde mira la rata
+C 0x9D3C la jaula siguiente
+C 0x9D3F y su rata
+L 0x9D47 rata_suelta anda por su piso; si vuelve a la jaula sin que la vean, entra
+C 0x9D47 el sprite: 1, escondido
+C 0x9D4B esta dentro
+C 0x9D4C el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9D52 esta volando
+C 0x9D53 la linea del jugador, en puntos
+C 0x9D58 el sprite: linea
+C 0x9D5D el sprite: columna
+C 0x9D60 la jaula: su columna
+C 0x9D65 el sprite: 1, escondido
+C 0x9D69 la jaula: 1, la rata ha salido
+C 0x9D6E el sprite: columna
+C 0x9D71 una columna, para buscar su casilla
+C 0x9D74 el borde de la pantalla
+C 0x9D78 el sprite: linea
+C 0x9D7D de una linea y una columna, a su sitio en la pantalla
+C 0x9D8A un poste no es el final del piso
+C 0x9D8E ¿un piso?
+L 0x9D92 da_media_vuelta
+C 0x9D9F si el jugador esta en su piso, va hacia el
+L 0x9DA2 da_un_paso
+C 0x9DAB el sprite: columna
+C 0x9DB2 el sprite: columna
+C 0x9DB7 el sprite: columna
+C 0x9DBA el sprite: que dibujo toca
+C 0x9DBE el dibujo siguiente
+C 0x9DC2 el sprite: dibujo
+C 0x9DC5 el sprite: que dibujo toca
+C 0x9DCF el sprite: que dibujo toca
+C 0x9DD2 el sprite: hacia donde va; de 10h en adelante, herido
+L 0x9DD6 persigue si el jugador esta en su piso, va hacia el
+C 0x9DD6 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9DD9 ¿en un poste?
+C 0x9DDB no esta en el suelo
+C 0x9DDC la linea del jugador, en puntos
+C 0x9DE1 el sprite: linea
+C 0x9DE4 ni en este piso
+C 0x9DE5 la columna del jugador, en puntos
+C 0x9DEA el sprite: columna
+C 0x9DF3 a menos de 64 puntos
+C 0x9DF9 la distancia, sin signo
+L 0x9E01 abre_la_jaula si el jugador se acerca, la rata sale
+C 0x9E01 la jaula: 1, la rata ha salido
+C 0x9E06 la linea del jugador, en puntos
+C 0x9E09 en el mismo piso
+C 0x9E0B la jaula: su linea
+C 0x9E0F hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0x9E12 ¿en un poste?
+C 0x9E15 la columna del jugador, en puntos
+C 0x9E19 la jaula: su columna
+C 0x9E1C de 48 puntos a la izquierda
+C 0x9E20 ¿esta ahi el jugador?
+C 0x9E29 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9E2D la jaula: su columna
+L 0x9E32 sale_a_la_derecha
+C 0x9E3C el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9E40 la jaula: su columna
+L 0x9E45 sale_la_rata
+C 0x9E45 el sprite: columna
+C 0x9E48 el sprite: 1, escondido
+C 0x9E4C la jaula: su linea
+C 0x9E4F el sprite: linea
+C 0x9E52 ruido de la jaula
+C 0x9E55 dos veces: la segunda sobra
+C 0x9E58 la jaula: 1, la rata ha salido
+C 0x9E5C ruido de la jaula
+C 0x9E5F el sonido HL, en la tercera voz
+C 0x9E62 la jaula: donde esta
+C 0x9E65 la jaula: donde esta
+C 0x9E68 tres caracteres vacios
+L 0x9E6F borra_un_renglon tres caracteres vacios
+C 0x9E73 escribe el caracter A, B veces, en HL
+B 0x9E77 ===== EL GOLPE CONTRA LOS ENEMIGOS =====
+L 0x9E77 da_a_una_clase el golpe contra los B enemigos desde el numero A
+C 0x9E79 IX, a los datos del sprite numero A
+C 0x9E7D lo que pasa: 0, muere; 2, otra vida; 4, al menu; 5, pantalla hecha; 6 y 7, premio acabado
+C 0x9E80 muriendo no se pega
+C 0x9E84 el jugador, el bit de correr 32 puntos a la izquierda
+C 0x9E87 ¿medio fuera de la pantalla?
+L 0x9E90 da_a_uno
+C 0x9E92 el sprite: 1, escondido
+C 0x9E99 el sprite: color, y el bit de correrlo
+C 0x9EA0 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9EA9 las ratas, solo cuando se ponen de pie, y de cara
+C 0x9EAE el sprite: dibujo
+C 0x9EBC el sprite: dibujo
+C 0x9EC9 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+L 0x9ED2 a_su_altura
+C 0x9ED8 el golpe: linea
+C 0x9EDB el sprite: linea
+L 0x9EE6 y_a_su_lado
+C 0x9EE6 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0x9EE9 ¿hacia la izquierda?
+C 0x9EED el golpe: columna
+C 0x9EF6 el ancho del golpe
+C 0x9EFE ¿a la misma columna?
+C 0x9F09 el golpe: columna
+C 0x9F17 el ancho crece hacia atras
+L 0x9F1D le_ha_dado
+C 0x9F1D el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0x9F20 con la espada y el hacha, muere
+C 0x9F24 el sprite: 1, escondido
+C 0x9F2A el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0x9F2D donde estaba el enemigo
+L 0x9F32 sale_volando Con la patada, vuela hacia un lado
+C 0x9F36 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9F3D el sprite: columna
+C 0x9F42 el sprite: columna
+C 0x9F45 el sprite: color, y el bit de correrlo
+C 0x9F49 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9F4E el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9F52 los que vale el de la clase C
+C 0x9F5B el enemigo siguiente
+L 0x9F65 puntos_por_el los que vale el de la clase C
+C 0x9F66 cinco clases, de 10h en 10h
+C 0x9F69 puntos de cada enemigo
+C 0x9F6C ¿es de esta clase?
+C 0x9F70 la clase siguiente
+C 0x9F7F suma C a la cifra B, contando desde la derecha
+L 0x9F84 vuelan_los_heridos ocho puntos cada vez, hasta salir de la pantalla
+C 0x9F86 el sprite: 1, escondido
+C 0x9F8C el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9F93 el sprite: hacia donde va; de 10h en adelante, herido
+C 0x9F99 el sprite: columna
+C 0x9FA5 el sprite: 1, escondido
+L 0x9FAB vuela_a_la_derecha
+C 0x9FAB el sprite: columna
+C 0x9FB9 el sprite: columna
+L 0x9FC5 pone_un_estallido donde estaba el enemigo
+C 0x9FC6 el sprite: linea
+C 0x9FC9 el sprite: columna
+C 0x9FCC el sprite: color, y el bit de correrlo
+C 0x9FCF el primero de los cuatro que este libre
+L 0x9FD4 estallido el primero de los cuatro que este libre
+C 0x9FD9 IX, a los datos del sprite numero A
+C 0x9FDC el sprite: 1, escondido
+C 0x9FEA el sprite: 1, escondido
+C 0x9FEE el sprite: linea
+C 0x9FF1 el sprite: columna
+C 0x9FF4 el sprite: color, y el bit de correrlo
+L 0x9FFA mueve_los_estallidos sus cinco dibujos
+C 0x9FFC IX, a los datos del sprite numero A
+C 0xA002 el sprite: 1, escondido
+C 0xA00A el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA00F el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA014 el sprite: que dibujo toca
+C 0xA01C el sprite: que dibujo toca
+C 0xA026 el sprite: dibujo
+C 0xA02B el sprite: 1, escondido
+C 0xA02F el sprite: que dibujo toca
+L 0xA03D esconde_unos esconde B enemigos y vuelve a empezar
+C 0xA044 el sprite: 1, escondido
+B 0xA054 ===== EL DELFIN =====
+L 0xA054 mueve_los_delfines nadan por el agua y saltan a por el jugador
+C 0xA056 IX, a los datos del sprite numero A
+C 0xA059 cuantos delfines
+C 0xA05F lo que falta para que ande el delfin
+C 0xA062 todavia no toca
+C 0xA065 los que han recibido un golpe, volando
+C 0xA069 cada cuanto anda el delfin
+C 0xA074 cuantos delfines
+C 0xA077 esconde B enemigos y vuelve a empezar
+C 0xA07B el sprite: 1, escondido
+L 0xA08A uno_nada
+C 0xA08A el sprite: que dibujo toca
+C 0xA08D esta saltando
+C 0xA092 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA099 el sprite: columna
+L 0xA0A5 nada_a_la_izquierda
+C 0xA0A5 el sprite: columna
+C 0xA0AF la linea del jugador, en puntos
+C 0xA0B4 el jugador esta en lo alto: no salta
+C 0xA0BB la columna del jugador, en puntos
+C 0xA0BF el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA0C6 el sprite: columna
+C 0xA0CB el sprite: columna
+C 0xA0D0 ¿esta encima el jugador?
+L 0xA0D7 nada
+C 0xA0D7 lo que falta para que salte solo
+C 0xA0DA lo que falta para que salte solo
+C 0xA0DD el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA0E4 el sprite: columna
+C 0xA0F4 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA0F8 el sprite: dibujo
+C 0xA0FF el sprite: columna
+C 0xA10D el sprite: columna
+C 0xA113 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA117 el sprite: dibujo
+L 0xA11E salta
+C 0xA120 el sprite: que dibujo toca
+C 0xA125 el sprite: que dibujo toca
+C 0xA128 ruido del delfin
+C 0xA12B el sonido HL, en la segunda voz
+L 0xA12E en_el_aire
+C 0xA130 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA13B el sprite: que dibujo toca
+C 0xA140 tres dibujos: sube, arriba y baja
+C 0xA150 el sprite: que dibujo toca
+C 0xA154 el sprite: linea
+C 0xA15B el sprite: dibujo
+C 0xA166 el sprite: dibujo
+C 0xA169 el sprite: que dibujo toca
+C 0xA178 el sprite: linea
+C 0xA17F el sprite: linea
+C 0xA184 el sprite: linea
+C 0xA187 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA18E el sprite: columna
+C 0xA195 el sprite: columna
+C 0xA19A el sprite: columna
+C 0xA19D el sprite: que dibujo toca
+B 0xA1A3 ===== LOS PAJAROS =====
+L 0xA1A3 mueve_los_pajaros cruzan la pantalla y se tiran a por el jugador
+C 0xA1A5 IX, a los datos del sprite numero A
+C 0xA1A8 cuantos pajaros
+C 0xA1AE lo que falta para que vuelen los pajaros
+C 0xA1B1 lo que falta para que vuelen los pajaros
+C 0xA1B4 los que han recibido un golpe, volando
+C 0xA1B8 cada cuanto vuelan los pajaros
+L 0xA1BD un_pajaro
+C 0xA1BF el sprite: que dibujo toca
+C 0xA1C2 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA1CD tres cuentas por pajaro
+C 0xA1D1 y siete bytes de sprite
+C 0xA1DA la columna del jugador, en puntos
+C 0xA1E3 sale por el lado contrario al del jugador
+L 0xA1F2 sale_un_pajaro
+C 0xA1F4 ruido del pajaro
+C 0xA1F7 el sonido HL, en la segunda voz
+C 0xA1FC el sprite: linea
+C 0xA200 el sprite: columna
+C 0xA204 el sprite: 1, escondido
+C 0xA210 el sprite: columna
+L 0xA214 vuela_el_pajaro
+C 0xA214 el sprite: 1, escondido
+C 0xA22B la columna del jugador, en puntos
+C 0xA22E el sprite: columna
+C 0xA233 la columna del jugador, en puntos
+C 0xA237 el sprite: columna
+L 0xA23A mira_donde_esta
+C 0xA242 ya lo tiene debajo
+C 0xA24D la linea del jugador, en puntos
+C 0xA251 el sprite: linea
+C 0xA25F hacia abajo
+C 0xA262 la mitad
+L 0xA266 calcula_la_bajada
+C 0xA26A la columna del jugador, en puntos
+C 0xA26F el sprite: columna
+C 0xA281 la mitad alta de la cuenta
+L 0xA28B sigue_recto
+C 0xA291 en la mitad baja, lo que falta
+L 0xA293 mueve_al_pajaro
+C 0xA295 cuatro puntos cada vez
+C 0xA297 el sprite: columna
+C 0xA2AD el sprite: linea
+C 0xA2B2 abajo del todo, vuelve a subir
+C 0xA2BF el sprite: columna
+C 0xA2C2 cuatro puntos a un lado
+C 0xA2C3 el sprite: columna
+C 0xA2C6 el sprite: linea
+C 0xA2D7 el sprite: linea
+C 0xA2DA cuatro dibujos
+L 0xA2EF dibujo_del_pajaro
+C 0xA2F3 el dibujo siguiente
+C 0xA2F4 el sprite: dibujo
+C 0xA2F7 el sprite: que dibujo toca
+C 0xA2FA el sprite: hacia donde va; de 10h en adelante, herido
+L 0xA300 se_ha_ido
+C 0xA300 el sprite: 1, escondido
+C 0xA304 la mitad alta de la cuenta
+L 0xA313 cuenta_alta la mitad alta de la cuenta
+C 0xA314 los cuatro bits de arriba
+B 0xA31D ===== LOS ARMARIOS DE LAS ARMAS =====
+L 0xA31D mueve_los_armarios cada cierto tiempo sale un arma, y al rato se va
+C 0xA31D lo que falta, cuenta larga
+C 0xA320 lo que falta, cuenta larga
+C 0xA32A quita las armas
+L 0xA32D hay_armas
+C 0xA32E una menos
+C 0xA333 se acabo: cambian
+C 0xA33E los colores de los caracteres, tercio 1
+C 0xA345 cambia los colores de los dos dibujos
+L 0xA351 parpadean cambia los colores de los dos dibujos
+L 0xA36F se_reparten Que arma en cada uno, casi al azar
+C 0xA36F las cuentas, y su color normal
+C 0xA37D el armario de la izquierda: donde esta en la pantalla
+C 0xA383 donde esta el armario
+C 0xA396 el hacha
+C 0xA39E la espada
+C 0xA3A0 dos caracteres debajo de HL
+L 0xA3A9 prepara_las_armas las cuentas, y su color normal
+C 0xA3A9 lo que falta para que salga un arma
+C 0xA3AC lo que falta para que salga un arma
+C 0xA3B7 los colores de los caracteres, tercio 1
+C 0xA3C1 el color A en los tres tercios
+L 0xA3C5 vacia_los_armarios quita las armas
+C 0xA3C6 el armario de la izquierda: que arma tiene
+C 0xA3C9 el armario de la derecha: que arma tiene
+C 0xA3CF el armario de la izquierda: donde esta en la pantalla
+C 0xA3D3 donde esta
+C 0xA3D7 el hueco vacio del armario
+C 0xA3D9 dos caracteres debajo de HL
+L 0xA3E4 pinta_un_arma dos caracteres debajo de HL
+C 0xA3E5 un renglon de la pantalla
+C 0xA3EC D renglones de E caracteres seguidos, desde A
+L 0xA3F1 color_de_las_armas el color A en los tres tercios
+C 0xA3F2 los colores de los caracteres, tercio 1
+C 0xA3F8 dos caracteres
+C 0xA3FA apunta la VRAM a HL
+C 0xA3FD un byte a la VRAM
+C 0xA405 el tercio siguiente
+L 0xA40B coge_un_arma si el jugador esta en un armario
+C 0xA40B lo que falta para mirar los armarios
+C 0xA40E lo que falta para mirar los armarios
+C 0xA410 lo que falta para mirar los armarios
+C 0xA414 el armario de la izquierda: donde hay que ponerse
+C 0xA417 la columna del jugador, en puntos
+C 0xA41A ¿en su columna?
+C 0xA420 la linea del jugador, en puntos
+C 0xA424 ¿y en su linea?
+C 0xA42D ya la habia cogido
+C 0xA435 ruido de un arma
+C 0xA438 el sonido HL, en la primera voz
+C 0xA43D el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA447 la misma que lleva: dura mas
+C 0xA448 vuelve a empezar su cuenta
+C 0xA44B se queda sin ella
+L 0xA453 armario_siguiente
+C 0xA453 el armario de la derecha: donde hay que ponerse
+C 0xA45A el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA45D vuelve a empezar su cuenta
+L 0xA460 dura_el_arma
+C 0xA460 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA466 lo que dura el arma en la mano
+C 0xA469 lo que dura el arma en la mano
+C 0xA46C 64 interrupciones, y cuatro veces
+C 0xA472 se queda sin ella
+L 0xA476 parpadea_arriba
+C 0xA476 fila 1, columna 3
+C 0xA479 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA47C ¿lleva la espada?
+C 0xA480 fila 1, columna 25
+C 0xA486 ¿vacio?
+C 0xA48A la espada o el hacha
+L 0xA493 borra_un_trozo D renglones de E caracteres
+C 0xA49E un renglon de la pantalla
+L 0xA4A6 pierde_el_arma se queda sin ella
+C 0xA4A8 la espada o el hacha
+C 0xA4AB el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA4B0 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA4B3 vuelve a empezar su cuenta
+L 0xA4B9 pinta_la_que_lleva la espada o el hacha
+C 0xA4B9 el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA4BC ¿lleva la espada?
+C 0xA4C0 el dibujo de la espada, arriba
+C 0xA4C4 el dibujo del hacha, arriba
+L 0xA4C8 cuenta_del_arma vuelve a empezar su cuenta
+C 0xA4C9 lo que dura el arma en la mano
+C 0xA4CC lo que dura el arma en la mano
+B 0xA4D3 ===== EL HACHA =====
+L 0xA4D3 hacha con el boton y el hacha, lanza una; hasta dos a la vez
+C 0xA4D3 lo que falta para que avancen
+C 0xA4D6 lo que falta para que avancen
+C 0xA4D8 lo que falta para que avancen
+C 0xA4DA cuantas hachas van por el aire
+C 0xA4DD el arma que lleva: 0, ninguna; 1, la espada; 2, el hacha
+C 0xA4E0 ¿lleva el hacha?
+C 0xA4EC 1, baja por un cable
+C 0xA4F2 el boton del hacha
+C 0xA4F5 D a uno, si lo acaba de apretar
+C 0xA4FC hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0xA502 NZ, demasiado cerca del borde para golpear
+C 0xA509 IX, a los datos del sprite numero A
+C 0xA50C el sprite: 1, escondido
+C 0xA517 el sprite: 1, escondido
+C 0xA51D la linea del jugador, en puntos
+C 0xA522 el sprite: linea
+C 0xA525 ruido del hacha
+C 0xA528 el sonido HL, en la primera voz
+C 0xA52B cuantas hachas van por el aire
+C 0xA52E cuantas hachas van por el aire
+C 0xA52F el sprite: 1, escondido
+C 0xA533 hacia donde va: 1 y 2, andando; de 3 a 6, en un poste
+C 0xA536 ¿en un poste?
+C 0xA53B ¿mira a la izquierda?
+C 0xA53F el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA545 ¿mira a la izquierda?
+C 0xA549 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA54D la columna del jugador, en puntos
+C 0xA550 el sprite: columna
+L 0xA553 vuelan_las_hachas
+C 0xA555 IX, a los datos del sprite numero A
+C 0xA55B el sprite: 1, escondido
+C 0xA562 el sprite: que dibujo toca
+C 0xA565 cuatro dibujos
+C 0xA56B el sprite: que dibujo toca
+C 0xA571 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA574 el sprite: que dibujo toca
+C 0xA582 el sprite: dibujo
+C 0xA585 el sprite: columna
+L 0xA59A donde_da_el_hacha
+C 0xA59A el sprite: columna
+C 0xA5A7 el golpe: columna
+C 0xA5AA el sprite: linea
+C 0xA5AF el golpe: linea
+C 0xA5B5 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0xA5BA el golpe, contra las ratas
+C 0xA5BF tambien apaga las chispas
+C 0xA5C3 el golpe contra los B enemigos desde el numero A
+C 0xA5C6 el golpe contra las bolas
+C 0xA5C9 que enemigos hay: un bit por clase
+C 0xA5CE solo el hacha las rompe
+C 0xA5D1 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0xA5D4 ¿ha dado?
+L 0xA5D8 se_acaba_el_hacha
+C 0xA5D8 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA5DC el sprite: 1, escondido
+C 0xA5E0 cuantas hachas van por el aire
+C 0xA5E3 cuantas hachas van por el aire
+C 0xA5E7 la otra hacha
+L 0xA5EF da_a_las_trampas solo el hacha las rompe
+C 0xA5F1 las trampas en marcha: dos fichas de seis bytes
+C 0xA5F9 no hay trampa en esta ficha
+C 0xA5FC el sprite: linea
+L 0xA615 y_en_columna
+C 0xA617 el sprite: columna
+C 0xA61A el sprite: hacia donde va; de 10h en adelante, herido
+L 0xA62D rompe_la_trampa
+C 0xA636 el primero de los cuatro que este libre
+C 0xA63A una columna, para buscar su casilla
+C 0xA63E de una linea y una columna, a su sitio en la pantalla
+C 0xA648 escribe el caracter A, B veces, en HL
+C 0xA64B un renglon de la pantalla
+C 0xA652 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0xA655 el golpe: bit 0, hacia donde; 4, basta con uno; 5, ha dado
+C 0xA65E donde puede salir una trampa: tres sitios de la izquierda
+C 0xA661 donde puede salir una trampa: tres sitios de la izquierda
+C 0xA66C ese sitio queda libre
+C 0xA670 el sitio siguiente
+C 0xA675 2000 puntos
+C 0xA678 suma C a la cifra B, contando desde la derecha
+B 0xA67D ===== LAS CULEBRAS =====
+L 0xA67D mueve_las_culebras van por los postes y los cables hacia el jugador
+C 0xA67F IX, a los datos del sprite numero A
+C 0xA682 cuantas culebras
+C 0xA688 lo que falta para que anden las culebras
+C 0xA68B lo que falta para que anden las culebras
+C 0xA68E ocho puntos cada vez, hasta salir de la pantalla
+C 0xA692 cada cuanto andan las culebras
+C 0xA69E ruido de las culebras
+C 0xA6A1 el sonido HL, en la tercera voz
+C 0xA6A5 cuantas culebras
+C 0xA6A8 esconde B enemigos y vuelve a empezar
+L 0xA6AB una_culebra
+C 0xA6AC el sprite: 1, escondido
+C 0xA6B2 el sprite: que dibujo toca
+C 0xA6B6 tres dibujos
+C 0xA6BE el sprite: que dibujo toca
+L 0xA6C3 entre_dos_esquinas
+C 0xA6C3 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA6C8 va por un cable
+C 0xA6D3 el sprite: columna
+C 0xA6D6 una columna, para buscar su casilla
+C 0xA6D9 el sprite: linea
+C 0xA6DC el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA6E4 de una linea y una columna, a su sitio en la pantalla
+C 0xA6F3 ¿vacio?
+C 0xA6F7 ¿un cable?
+C 0xA6FC el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA702 al reves
+C 0xA70C el remate del poste: da la vuelta
+C 0xA713 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA71C la culebra siguiente
+L 0xA724 mira_si_es_una_esquina Alli elige el camino que la acerca
+C 0xA724 las esquinas del camino de las culebras: linea, columna y por donde se puede ir
+C 0xA727 un cero: no quedan mas
+C 0xA72B el sprite: linea
+C 0xA732 el sprite: columna
+C 0xA739 la esquina siguiente
+L 0xA73E en_una_esquina
+C 0xA73F el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA745 M, el jugador esta mas arriba
+C 0xA74B se puede subir
+C 0xA753 M, el jugador esta a la izquierda
+C 0xA759 a la derecha
+C 0xA761 a la izquierda
+C 0xA76A el sprite: hacia donde va; de 10h en adelante, herido
+L 0xA770 el_jugador_esta_debajo
+C 0xA770 se puede bajar
+C 0xA774 M, el jugador esta a la izquierda
+L 0xA786 llega_por_un_poste
+C 0xA786 empieza un cable
+C 0xA78E M, el jugador esta a la izquierda
+C 0xA798 M, el jugador esta mas arriba
+C 0xA7AE M, el jugador esta mas arriba
+L 0xA7C0 cable_a_la_izquierda
+C 0xA7C0 M, el jugador esta a la izquierda
+L 0xA7CA cable_a_la_derecha
+C 0xA7CA M, el jugador esta a la izquierda
+L 0xA7D2 se_mete_en_el_cable
+C 0xA7D2 el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA7D5 el sprite: que dibujo toca
+C 0xA7D9 el sprite: columna
+C 0xA7E6 el sprite: columna
+L 0xA7EC anda_la_culebra
+C 0xA7EC el sprite: linea
+C 0xA7EF el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA804 el sprite: linea
+L 0xA80A en_horizontal
+C 0xA80A el sprite: columna
+C 0xA81B el sprite: columna
+L 0xA821 encima_o_debajo M, el jugador esta mas arriba
+C 0xA821 la linea del jugador, en puntos
+C 0xA828 el sprite: linea
+L 0xA82F a_que_lado M, el jugador esta a la izquierda
+C 0xA82F la columna del jugador, en puntos
+C 0xA834 el sprite: columna
+L 0xA83B por_el_cable
+C 0xA83B el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA83E el sprite: columna
+C 0xA841 el sprite: que dibujo toca
+C 0xA846 el sprite: que dibujo toca
+C 0xA850 una columna, para buscar su casilla
+C 0xA853 el sprite: linea
+C 0xA856 de una linea y una columna, a su sitio en la pantalla
+C 0xA85D ha llegado al poste
+C 0xA861 el sprite: que dibujo toca
+C 0xA865 el sprite: linea
+C 0xA868 el sprite: linea
+C 0xA873 el sprite: columna
+C 0xA876 M, el jugador esta mas arriba
+C 0xA87F el sprite: linea
+C 0xA882 dos abajo y cinco de lado, como el jugador
+C 0xA884 el sprite: linea
+C 0xA892 el sprite: columna
+L 0xA895 dibujo_del_cable
+L 0xA89D dibujo_de_la_culebra
+C 0xA89D el sprite: que dibujo toca
+C 0xA8A8 el sprite: dibujo
+B 0xA8AE ===== LA BOLA =====
+L 0xA8AE mueve_las_bolas botan por los pisos
+C 0xA8B0 IX, a los datos del sprite numero A
+C 0xA8B3 cuantas bolas
+C 0xA8B9 lo que falta para que ande la bola
+C 0xA8BC lo que falta para que ande la bola
+C 0xA8BF ocho puntos cada vez, hasta salir de la pantalla
+C 0xA8C3 cada cuanto anda la bola
+L 0xA8C8 una_bola
+C 0xA8CA el sprite: que dibujo toca
+C 0xA8CD el sprite: hacia donde va; de 10h en adelante, herido
+C 0xA8DD la bola siguiente
+L 0xA8E3 sale_una_bola
+C 0xA8E3 el sprite: 1, escondido
+C 0xA8E7 el sprite: dibujo
+C 0xA8EF la columna del jugador, en puntos
+C 0xA8F4 por el lado contrario al del jugador
+C 0xA8FB el sprite: color, y el bit de correrlo
+C 0xA907 el sprite: columna
+C 0xA90A la linea del jugador, en puntos
+C 0xA90F y cerca de su altura
+C 0xA923 el sprite: linea
+L 0xA934 sigue_la_bola
+C 0xA934 el sprite: 1, escondido
+C 0xA93E el sprite: columna
+C 0xA941 una columna, para buscar su casilla
+C 0xA944 el sprite: linea
+C 0xA94B el sprite: linea
+C 0xA953 de una linea y una columna, a su sitio en la pantalla
+C 0xA95E un piso: bota
+C 0xA963 ¿pasado el piso?
+L 0xA968 mira_los_bordes
+C 0xA968 el sprite: columna
+C 0xA978 el sprite: color, y el bit de correrlo
+C 0xA983 el sprite: linea
+C 0xA98F Tres maneras de avanzar, segun la bola
+L 0xA992 bota
+C 0xA998 aplastada
+C 0xA9A0 el sprite: dibujo
+C 0xA9A6 ruido del bote
+C 0xA9A9 el sonido HL, en la tercera voz
+L 0xA9AD avanza_la_bola Tres maneras de avanzar, segun la bola
+C 0xA9AD el sprite: columna
+C 0xA9C4 el sprite: color, y el bit de correrlo
+C 0xA9D0 el sprite: color, y el bit de correrlo
+C 0xA9E0 la bola rapida
+C 0xA9E6 el sprite: color, y el bit de correrlo
+C 0xA9F5 el sprite: color, y el bit de correrlo
+L 0xA9F9 y_sube_o_baja
+C 0xA9F9 el sprite: columna
+C 0xA9FC el sprite: linea
+C 0xAA09 el sprite: linea
+C 0xAA0D lo que dura aplastada
+C 0xAA14 el sprite: dibujo
+C 0xAA18 el sprite: que dibujo toca
+C 0xAA1B el sprite: hacia donde va; de 10h en adelante, herido
+L 0xAA20 se_va_la_bola
+C 0xAA20 el sprite: 1, escondido
+C 0xAA24 el sprite: color, y el bit de correrlo
+L 0xAA31 da_a_las_bolas el golpe contra las bolas
+C 0xAA31 que enemigos hay: un bit por clase
+C 0xAA37 cuantas bolas
+C 0xAA3D lo alta que es la bola ahora
+C 0xAA47 el golpe contra los B enemigos desde el numero A
+B 0xBC55 ===== EL SONIDO =====
+L 0xBC55 suena las tres voces, una detras de otra
+C 0xBC55 la primera voz: 0, callada; si no, que suena
+C 0xBC58 el volumen de la voz A
+C 0xBC5A si suena algo, un paso
+C 0xBC5D la segunda voz: 0, callada; si no, que suena
+C 0xBC62 si suena algo, un paso
+C 0xBC65 la tercera voz: 0, callada; si no, que suena
+L 0xBC6A una_voz si suena algo, un paso
+C 0xBC6A la tercera voz: 0, callada; si no, que suena
+C 0xBC6F volumen a cero, el registro A
+L 0xBC73 la_trae
+C 0xBC74 que registro del volumen
+C 0xBC79 dos registros de tono por voz
+C 0xBC7D que registros del tono
+C 0xBC82 la voz que toca: que suena
+C 0xBC8A la nota sigue, baja o cambia
+C 0xBC8E la voz que toca: que suena
+L 0xBC97 un_paso_de_musica la nota sigue, baja o cambia
+C 0xBC97 la voz que toca: lo que falta para el paso
+C 0xBC9A la voz que toca: lo que falta para el paso
+C 0xBC9B todavia no toca
+C 0xBC9C la voz que toca: el compas
+C 0xBC9F la voz que toca: lo que falta para el paso
+C 0xBCA2 ¿se acabo la nota?
+C 0xBCA5 en el ultimo paso, silencio
+C 0xBCA9 volumen a cero, la que toca
+C 0xBCAD la voz que toca: lo que baja el volumen
+C 0xBCB1 suma B al volumen
+L 0xBCB5 nota_nueva
+C 0xBCB5 la voz que toca: lo que se sube el tono
+C 0xBCB8 la voz que toca: por donde va
+C 0xBCBE la nota
+C 0xBCC4 tonos
+C 0xBCC8 su tono
+C 0xBCCA la voz que toca: pasos fijos
+C 0xBCD5 la voz que toca: por donde va
+C 0xBCD8 la voz que toca: los pasos de la nota
+C 0xBCDE el final
+C 0xBCE3 la voz que toca: que suena
+C 0xBCE7 un silencio
+C 0xBCEB volumen a cero, la que toca
+C 0xBCEF tono y volumen
+C 0xBCF2 la voz que toca: los pasos de la nota
+C 0xBCF5 la voz que toca: los pasos de la nota
+L 0xBCF7 abre_las_voces tono si y ruido no, en las tres
+C 0xBD01 que voces suenan, y cual lleva ruido
+L 0xBD07 calla_todo para la musica y los ruidos
+C 0xBD08 la primera voz: 0, callada; si no, que suena
+C 0xBD0B la segunda voz: 0, callada; si no, que suena
+C 0xBD0E la tercera voz: 0, callada; si no, que suena
+C 0xBD17 volumen a cero, el registro A
+L 0xBD1C calla_la_voz volumen a cero, la que toca
+C 0xBD1C que registro del volumen
+L 0xBD1F calla_el_canal volumen a cero, el registro A
+L 0xBD25 pone_en_la_primera el sonido HL, en la primera voz
+C 0xBD25 la primera voz: 0, callada; si no, que suena
+L 0xBD2A pone_en_la_segunda el sonido HL, en la segunda voz
+C 0xBD2A la segunda voz: 0, callada; si no, que suena
+L 0xBD2F pone_en_la_tercera el sonido HL, en la tercera voz
+C 0xBD2F la tercera voz: 0, callada; si no, que suena
+L 0xBD32 pone_un_sonido
+C 0xBD37 si no suena algo mas importante
+L 0xBD3F toca_la_nota tono y volumen
+C 0xBD42 que registros del tono
+C 0xBD51 la voz que toca: el volumen
+C 0xBD55 que registro del volumen
+L 0xBD5C baja_el_volumen suma B al volumen
+C 0xBD5C que registro del volumen
+C 0xBD64 ya esta callada
+B 0xBFBB ===== LAS LETRAS =====
+L 0xBFBB copia_las_letras las cifras y las letras, de la BIOS a la VRAM
+C 0xBFBB desde el caracter 30h
+C 0xBFC2 en el arranque, donde se copian las letras de la BIOS; luego, las jaulas
+C 0xBFC5 hasta el 5Ah
+C 0xBFCB la ranura
+C 0xBFCF RDSLT, un byte de otra ranura
+C 0xBFE5 las letras, a un tercio de la pantalla
+C 0xBFEB las letras, a un tercio de la pantalla
+C 0xBFF1 las letras, a un tercio de la pantalla
+L 0xBFF5 letras_a_un_tercio las letras, a un tercio de la pantalla
+C 0xBFF5 en el arranque, donde se copian las letras de la BIOS; luego, las jaulas

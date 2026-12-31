@@ -1,0 +1,6 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8010   # INIT
+0x81FC   # la interrupcion: va escrita en el gancho FD9A
+0x8C55   # nadie lo llama: otra espera, mas larga
+0x8D9F   # nadie lo llama
+0x8F1B   # nadie lo llama
